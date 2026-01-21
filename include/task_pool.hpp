@@ -74,7 +74,7 @@ public:
     void printPendingTasksLoop(int intervalMs = 500) {
         while (true) {
             size_t count = pendingTasks();
-            std::cout << "\rPending tasks: " << count << std::flush;
+            std::cout << "\rPending tasks: " << count << " " << std::flush;
             if (count == 0) break;  // stop when no tasks remain
             std::this_thread::sleep_for(std::chrono::milliseconds(intervalMs));
         }
