@@ -45,13 +45,13 @@ int main() {
         lists.push_back(nullptr);
         lists.push_back(nullptr);
         ListNode* expected = nullptr;
-        ASSERT_MATCH(mergeKLists(lists), expected);
+        ASSERT_CLONE(mergeKLists(lists), expected);
     }
     {
         vector<ListNode*> lists;
         lists.push_back(nullptr);
         lists.push_back(new ListNode(0));
-        ASSERT_MATCH(mergeKLists(lists), new ListNode(0));
+        ASSERT_CLONE(mergeKLists(lists), new ListNode(0));
     }
     {
         vector<ListNode*> lists;
@@ -59,7 +59,7 @@ int main() {
         lists.push_back(new ListNode(1, new ListNode(3, new ListNode(4))));
         lists.push_back(new ListNode(2, new ListNode(6)));
         ListNode* expected = new ListNode(1, new ListNode(1, new ListNode(2, new ListNode(3, new ListNode(4, new ListNode(4, new ListNode(5, new ListNode(6))))))));
-        ASSERT_MATCH(mergeKLists(lists), expected);
+        ASSERT_CLONE(mergeKLists(lists), expected);
     }
     return 0;
 }

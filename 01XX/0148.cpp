@@ -77,12 +77,12 @@ int main() {
                 )
             )
         );
-        ASSERT_MATCH(sortList(head), expected);
+        ASSERT_CLONE(sortList(head), expected);
     }
     {
         ListNode* head = nullptr;
         ListNode* expected = nullptr;
-        ASSERT_MATCH(sortList(head), expected);
+        ASSERT_CLONE(sortList(head), expected);
     }
     {
         ListNode* head = new ListNode(-1,
@@ -103,7 +103,7 @@ int main() {
                 )
             )
         );
-        ASSERT_MATCH(sortList(head), expected);
+        ASSERT_CLONE(sortList(head), expected);
     }
     return 0;
 }

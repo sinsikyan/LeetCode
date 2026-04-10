@@ -38,7 +38,7 @@ int main() {
                 nullptr
             )
         );
-        ASSERT_MATCH(sortedArrayToBST(nums), expected);
+        ASSERT_CLONE(sortedArrayToBST(nums), expected);
     }
     {
         vector<int> nums = {1,3};
@@ -46,7 +46,7 @@ int main() {
             new TreeNode(1),
             nullptr
         );
-        ASSERT_MATCH(sortedArrayToBST(nums), expected);
+        ASSERT_CLONE(sortedArrayToBST(nums), expected);
     }
     return 0;
 }

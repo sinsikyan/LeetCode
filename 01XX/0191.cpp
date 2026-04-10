@@ -1,9 +1,10 @@
 int hammingWeight(int n) {
-    int cout =0;
-    for (int i=0; i<32; i++) {
-        cout += n>>i & 1;
+    int cnt = 0;
+    while (n) {
+        n &= (n - 1); // clears lowest set bit
+        cnt++;
     }
-    return cout;
+    return cnt;
 }
 
 #include "assert.hpp"

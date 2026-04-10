@@ -49,7 +49,7 @@ int main() {
             new Node(false, true)
         );
 
-        ASSERT_MATCH(result, expected);
+        ASSERT_CLONE(result, expected);
     }
     {
         vector<vector<int>> grid = {
@@ -60,7 +60,7 @@ int main() {
 
         Node* expected = new Node(true, true);
 
-        ASSERT_MATCH(result, expected);
+        ASSERT_CLONE(result, expected);
     }
     return 0;
 }

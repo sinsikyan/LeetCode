@@ -36,13 +36,13 @@ int main() {
         vector<int> postorder = {9,15,7,20,3};
         TreeNode* expected = new TreeNode(3, new TreeNode(9), 
                                             new TreeNode(20, new TreeNode(15), new TreeNode(7)));
-        ASSERT_MATCH(buildTree(inorder, postorder), expected);
+        ASSERT_CLONE(buildTree(inorder, postorder), expected);
     }
     {
         vector<int> inorder = {-1};
         vector<int> postorder = {-1};
         TreeNode* expected = new TreeNode(-1);
-        ASSERT_MATCH(buildTree(inorder, postorder), expected);
+        ASSERT_CLONE(buildTree(inorder, postorder), expected);
     }
     return 0;
 }
