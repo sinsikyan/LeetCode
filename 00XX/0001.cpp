@@ -3,7 +3,7 @@
 using namespace std;
 
 vector<int> twoSum(vector<int>& nums, int target) {
-	std::unordered_map<int, int> hashtb; //value, index
+	unordered_map<int, int> hashtb; //value, index
 
 	for (int i = 0; i < nums.size(); i++) {
 		int temp = target - nums[i];
@@ -20,26 +20,22 @@ vector<int> twoSum(vector<int>& nums, int target) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> nums = {2, 7, 11, 15};
-        int target = 9;
-        vector<int> expected = {0, 1};
-        vector<int> output = twoSum(nums, target);
-        ASSERT_EQ(output, expected);
-    }
-    {
-        vector<int> nums = {3, 2, 4};
-        int target = 6;
-        vector<int> expected = {1, 2};
-        vector<int> output = twoSum(nums, target);
-        ASSERT_EQ(output, expected);
-    }
-    {
-        vector<int> nums = {3, 3};
-        int target = 6;
-        vector<int> expected = {0, 1};
-        vector<int> output = twoSum(nums, target);
-        ASSERT_EQ(output, expected);
-    }
-    return 0;
+    vector<int> nums, expect;
+    int target;
+
+    nums = {2, 7, 11, 15};
+    target = 9;
+    expect = {0, 1};
+    ASSERT_EQ(twoSum(nums, target), expect);
+    
+    nums = {3, 2, 4};
+    target = 6;
+    expect = {1, 2};
+    ASSERT_EQ(twoSum(nums, target), expect);
+
+    nums = {3, 3};
+    target = 6;
+    expect = {0, 1};
+    ASSERT_EQ(twoSum(nums, target), expect);
+
 }

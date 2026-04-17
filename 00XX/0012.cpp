@@ -13,25 +13,9 @@ string intToRoman(int num) {
 #include "assert.hpp"
 
 int main() {
-    {
-        int num = 3;
-        ASSERT_EQ(intToRoman(num), "III");
-    }
-    {
-        int num = 4;
-        ASSERT_EQ(intToRoman(num), "IV");
-    }
-    {
-        int num = 9;
-        ASSERT_EQ(intToRoman(num), "IX");
-    }
-    {
-        int num = 58;
-        ASSERT_EQ(intToRoman(num), "LVIII");
-    }
-    {
-        int num = 1994;
-        ASSERT_EQ(intToRoman(num), "MCMXCIV");
-    }
-    return 0;
+    ASSERT_EQ(intToRoman(3), "III");
+    ASSERT_EQ(intToRoman(4), "IV");
+    ASSERT_EQ(intToRoman(9), "IX");
+    ASSERT_EQ(intToRoman(58), "LVIII");
+    ASSERT_EQ(intToRoman(1994), "MCMXCIV");
 }

@@ -15,13 +15,4 @@ bool isPalindrome(int x) {
     return (x == reversedHalf || x == reversedHalf / 10); 
 }
 
-#include "assert.hpp"
-#include <iostream>
-
-using namespace::std;
-
-int main() {
-    ASSERT_EQ(isPalindrome(121), true);
-    ASSERT_EQ(isPalindrome(-121), false);
-    ASSERT_EQ(isPalindrome(10), false);
-}
+#include "0009.hpp"

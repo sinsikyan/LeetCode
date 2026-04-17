@@ -1,4 +1,5 @@
 #include <vector>
+#include <iostream>
 using namespace std;
 
 struct Node {
@@ -113,12 +114,38 @@ struct ListNode {
     ListNode() : val(0), next(nullptr) {}
     ListNode(int x) : val(x), next(nullptr) {}
     ListNode(int x, ListNode *next) : val(x), next(next) {}
+
+    static ListNode* fromVec(vector<int> vec) {
+        if (vec.size()==0) return nullptr;
+        
+        ListNode* ptr = new ListNode(vec.back());
+        for (int i=vec.size()-2; i>=0; i--) {
+            ptr = new ListNode(vec[i], ptr);
+        }
+        return ptr;
+    }
     
     bool operator==(const ListNode& other) const {
         if (val != other.val) return false;
         if (next == nullptr && other.next == nullptr) return true;
         if (next == nullptr || other.next == nullptr) return false;
         return *next == *other.next;
+    }
+
+
+    friend ostream& operator<<(ostream& os, const ListNode* node) {
+        os << "[";
+        while (node) {
+            os << node->val;
+            if (node->next) os << " -> ";
+            node = node->next;
+        }
+        os << "]";
+        return os;
+    }
+
+    friend ostream& operator<<(ostream& os, const ListNode& node) {
+        return os << &node;
     }
 };
 

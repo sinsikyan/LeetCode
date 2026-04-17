@@ -1,31 +1,38 @@
-#include <unordered_set>
-#include <cstdlib>
+#include <vector>
+#include <unordered_map>
+#include <random>
 using namespace std;
 
 class RandomizedSet {
 public:
-    unordered_set<int> hashset;
+    vector<int> nums;
+    unordered_map<int, int> mp; // val -> index
 
-    RandomizedSet(){
+    RandomizedSet() {}
 
-    }
-    
     bool insert(int val) {
-        auto re=hashset.insert(val);
-        return re.second;
+        if (mp.count(val)) return false;
+        nums.push_back(val);
+        mp[val] = nums.size() - 1;
+        return true;
     }
-    
+
     bool remove(int val) {
-        return hashset.erase(val);
+        if (!mp.count(val)) return false;
+        int idx = mp[val];
+        int last = nums.back();
+        nums[idx] = last;
+        mp[last] = idx;
+        nums.pop_back();
+        mp.erase(val);
+        return true;
     }
-    
+
     int getRandom() {
-        auto it = hashset.begin();
-        advance(it, rand() % hashset.size());
-        
-        return *it;
+        return nums[rand() % nums.size()];
     }
 };
+
 
 #include "assert.hpp"
 

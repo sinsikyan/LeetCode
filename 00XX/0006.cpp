@@ -33,5 +33,4 @@ int main() {
     ASSERT_EQ(convert("PAYPALISHIRING", 3), "PAHNAPLSIIGYIR");
     ASSERT_EQ(convert("PAYPALISHIRING", 4), "PINALSIGYAHRPI");
     ASSERT_EQ(convert("A", 1), "A");
-    return 0;
 }

@@ -33,32 +33,32 @@ ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
 #include "assert.hpp"
 
 int main() {
-    {
-        ListNode* l1 = new ListNode(2, new ListNode(4, new ListNode(3)));
-        ListNode* l2 = new ListNode(5, new ListNode(6, new ListNode(4)));
-        ListNode* result = addTwoNumbers(l1, l2);
-        ASSERT_EQ(result->val, 7);
-        ASSERT_EQ(result->next->val, 0);
-        ASSERT_EQ(result->next->next->val, 8);
-    }
-    {
-        ListNode* l1 = new ListNode(0);
-        ListNode* l2 = new ListNode(0);
-        ListNode* result = addTwoNumbers(l1, l2);
-        ASSERT_EQ(result->val, 0);
-    }
-    {
-        ListNode* l1 = new ListNode(9, new ListNode(9, new ListNode(9, new ListNode(9, new ListNode(9, new ListNode(9, new ListNode(9)))))));
-        ListNode* l2 = new ListNode(9, new ListNode(9, new ListNode(9, new ListNode(9))));
-        ListNode* result = addTwoNumbers(l1, l2);
-        ASSERT_EQ(result->val, 8);
-        ASSERT_EQ(result->next->val, 9);
-        ASSERT_EQ(result->next->next->val, 9);
-        ASSERT_EQ(result->next->next->next->val, 9);
-        ASSERT_EQ(result->next->next->next->next->val, 0);
-        ASSERT_EQ(result->next->next->next->next->next->val, 0);
-        ASSERT_EQ(result->next->next->next->next->next->next->val, 0);
-        ASSERT_EQ(result->next->next->next->next->next->next->next->val, 1);
-    }
-    return 0;
+    ListNode *l1, *l2, *expect;
+
+    l1 = ListNode::fromVec({2, 4, 3});
+    l2 = ListNode::fromVec({5, 6, 4});
+    expect = ListNode::fromVec({7, 0, 8});
+    ASSERT_CLONE(addTwoNumbers(l1, l2), expect);
+
+	l1 = ListNode::fromVec({2, 4, 3});
+    l2 = ListNode::fromVec({5, 6, 4});
+    expect = ListNode::fromVec({7, 0, 8});
+    ASSERT_CLONE(addTwoNumbers(l1, l2), expect);
+
+    l1 = ListNode::fromVec({0});
+    l2 = ListNode::fromVec({0});
+    expect = ListNode::fromVec({0});
+    ASSERT_CLONE(addTwoNumbers(l1, l2), expect);
+
+    l1 = ListNode::fromVec({9, 9, 9, 9, 9, 9, 9});
+    l2 = ListNode::fromVec({9, 9, 9, 9});
+    expect = ListNode::fromVec({8, 9, 9, 9, 0, 0, 0, 1});
+    ASSERT_CLONE(addTwoNumbers(l1, l2), expect);
 }
+
+/*
+
+
+
+
+*/

@@ -36,26 +36,23 @@ vector<string> letterCombinations(string digits) {
 #include "assert.hpp"
 
 int main() {
-    {
-        string digits = "23";
-        vector<string> expected = {
-            "ad","ae","af",
-            "bd","be","bf",
-            "cd","ce","cf"
-        };
-        ASSERT_EQ(letterCombinations(digits), expected);
-    }
-    {
-        string digits = "";
-        vector<string> expected = {};
-        ASSERT_EQ(letterCombinations(digits), expected);
-    }
-    {
-        string digits = "2";
-        vector<string> expected = {
-            "a","b","c"
-        };
-        ASSERT_EQ(letterCombinations(digits), expected);
-    }
-    return 0;
+    string digits;
+    vector<string> expected;
+
+    digits = "23";
+    expected = {
+        "ad","ae","af",
+        "bd","be","bf",
+        "cd","ce","cf"
+    };
+    ASSERT_EQ(letterCombinations(digits), expected);
+    
+    digits = "";
+    expected = {};
+    ASSERT_EQ(letterCombinations(digits), expected);
+
+
+    digits = "2";
+    expected = {"a","b","c"};
+    ASSERT_EQ(letterCombinations(digits), expected);
 }

@@ -41,32 +41,4 @@ string longestPalindrome(string s) {
 }
 
 
-#include "assert.hpp"
-
-int main() {
-    {
-        string s = "babad";
-        ASSERT_EQ(longestPalindrome(s), "bab");
-    }
-    {
-        string s = "cbbd";
-        ASSERT_EQ(longestPalindrome(s), "bb");
-    }
-    {
-        string s = "a";
-        ASSERT_EQ(longestPalindrome(s), "a");
-    }
-    {
-        string s = "ac";
-        ASSERT_EQ(longestPalindrome(s), "a");
-    }
-    {
-        string s = "aaaa";
-        ASSERT_EQ(longestPalindrome(s), "aaaa");
-    }
-    {
-        string s = "abcda";
-        ASSERT_EQ(longestPalindrome(s), "a");
-    }
-    return 0;
-}
+#include "0005.hpp"

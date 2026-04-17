@@ -3,6 +3,7 @@
 ListNode* removeNthFromEnd(ListNode* head, int n) {
     ListNode* fast =head;
     ListNode* slow =head;
+
     while(n-->0) fast=fast->next;
     if (fast==nullptr) return head->next; 
     // for cases that remove the first element
@@ -17,15 +18,14 @@ ListNode* removeNthFromEnd(ListNode* head, int n) {
 #include "assert.hpp"
 
 int main() {
-    {
-        ListNode* head = new ListNode(1, new ListNode(2, new ListNode(3, new ListNode(4, new ListNode(5)))));
-        int n = 2;
-        ListNode* result = removeNthFromEnd(head, n);
-        ASSERT_EQ(result->val, 1);
-        ASSERT_EQ(result->next->val, 2);
-        ASSERT_EQ(result->next->next->val, 3);
-        ASSERT_EQ(result->next->next->next->val, 5);
-    }
+    ListNode *head, *expect;
+
+    head = ListNode::fromVec({1, 2, 3, 4, 5});
+    expect = ListNode::fromVec({1, 2, 3, 5});
+    ASSERT_CLONE(removeNthFromEnd(head, 2), expect);
+
+    head = ListNode::fromVec({1});
+    ASSERT_CLONE(removeNthFromEnd(head, 1), nullptr);
     {
         ListNode* head = new ListNode(1);
         int n = 1;

@@ -8,7 +8,6 @@ vector<vector<int>> threeSum(vector<int>& nums) {
 
 	for(int i=0;i<nums.size();i++){
 		if( i>0 && nums[i]==nums[i-1] ) continue;
-
 		int l=i+1, r=nums.size()-1;
 
 		while(l<r){
@@ -30,20 +29,26 @@ vector<vector<int>> threeSum(vector<int>& nums) {
 #include "assert.hpp"
 
 int main() {
-    vector<int> nums1 = {-1, 0, 1, 2, -1, -4};
-    ASSERT_EQ(threeSum(nums1), vector<vector<int>>({{-1, -1, 2}, {-1, 0, 1}}));
+	vector<int> nums;
+	vector<vector<int>> expect;
 
-    vector<int> nums2 = {};
-    ASSERT_EQ(threeSum(nums2), vector<vector<int>>({}));
+    nums = {-1, 0, 1, 2, -1, -4};
+	expect = {{{-1, -1, 2}, {-1, 0, 1}}};
+    ASSERT_EQ(threeSum(nums), expect);
 
-    vector<int> nums3 = {0};
-    ASSERT_EQ(threeSum(nums3), vector<vector<int>>({}));
+    nums = {};
+	expect = {};
+    ASSERT_EQ(threeSum(nums), expect);
 
-    vector<int> nums4 = {0, 0, 0, 0};
-    ASSERT_EQ(threeSum(nums4), vector<vector<int>>({{0, 0, 0}}));
+    nums = {0};
+	expect = {};
+    ASSERT_EQ(threeSum(nums), expect);
 
-    vector<int> nums5 = {-2,0,1,1,2};
-    ASSERT_EQ(threeSum(nums5), vector<vector<int>>({{-2,0,2}, {-2,1,1}}));
+    nums = {0, 0, 0, 0};
+	expect = {{0, 0, 0}};
+    ASSERT_EQ(threeSum(nums), expect);
 
-    return 0;
+    nums = {-2,0,1,1,2};
+	expect = {{-2,0,2}, {-2,1,1}};
+    ASSERT_EQ(threeSum(nums), expect);
 }

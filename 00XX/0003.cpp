@@ -30,6 +30,4 @@ int main() {
     ASSERT_EQ(lengthOfLongestSubstring("au"), 2);
     ASSERT_EQ(lengthOfLongestSubstring("dvdf"), 3);
     ASSERT_EQ(lengthOfLongestSubstring("anviaj"), 5);
-
-    return 0;
 }

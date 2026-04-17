@@ -17,17 +17,17 @@ int maxArea(vector<int>& height) {
 #include "assert.hpp"
 
 int main() {
-    vector<int> heights1 = {1,8,6,2,5,4,8,3,7};
-    ASSERT_EQ(maxArea(heights1), 49);
+    vector<int> height;
 
-    vector<int> heights2 = {1,1};
-    ASSERT_EQ(maxArea(heights2), 1);
+    height = {1,8,6,2,5,4,8,3,7};
+    ASSERT_EQ(maxArea(height), 49);
 
-    vector<int> heights3 = {4,3,2,1,4};
-    ASSERT_EQ(maxArea(heights3), 16);
+    height = {1,1};
+    ASSERT_EQ(maxArea(height), 1);
 
-    vector<int> heights4 = {1,2,1};
-    ASSERT_EQ(maxArea(heights4), 2);
+    height = {4,3,2,1,4};
+    ASSERT_EQ(maxArea(height), 16);
 
-    return 0;
+    height = {1,2,1};
+    ASSERT_EQ(maxArea(height), 2);
 }

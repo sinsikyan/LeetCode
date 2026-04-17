@@ -22,25 +22,9 @@ int romanToInt(string s) {
 #include "assert.hpp"
 
 int main() {
-    {
-        string s = "III";
-        ASSERT_EQ(romanToInt(s), 3);
-    }
-    {
-        string s = "IV";
-        ASSERT_EQ(romanToInt(s), 4);
-    }
-    {
-        string s = "IX";
-        ASSERT_EQ(romanToInt(s), 9);
-    }
-    {
-        string s = "LVIII";
-        ASSERT_EQ(romanToInt(s), 58);
-    }
-    {
-        string s = "MCMXCIV";
-        ASSERT_EQ(romanToInt(s), 1994);
-    }
-    return 0;
+    ASSERT_EQ(romanToInt("III"), 3);
+    ASSERT_EQ(romanToInt("IV"), 4);
+    ASSERT_EQ(romanToInt("IX"), 9);
+    ASSERT_EQ(romanToInt("LVIII"), 58);
+    ASSERT_EQ(romanToInt("MCMXCIV"), 1994);
 }
