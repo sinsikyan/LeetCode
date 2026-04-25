@@ -23,18 +23,13 @@ int getMinimumDifference(TreeNode* root) {
 #include "assert.hpp"
 
 int main() {
-    {
-        TreeNode* root = new TreeNode(1);
-        root->right = new TreeNode(3);
-        root->right->left = new TreeNode(2);
-        ASSERT_EQ(getMinimumDifference(root), 1);
-    }
-    {
-        TreeNode* root = new TreeNode(236);
-        root->left = new TreeNode(104);
-        root->right = new TreeNode(701);
-        root->left->right = new TreeNode(227);
-        root->right->right = new TreeNode(911);
-        ASSERT_EQ(getMinimumDifference(root), 9);
-    }
+    TreeNode *root = TreeNode::fromStr("1, null, 3, 2");
+    ASSERT_EQ(getMinimumDifference(root), 1);
+
+    root = TreeNode::fromStr("236,104,701,null,227,null,911");
+    root->left = new TreeNode(104);
+    root->right = new TreeNode(701);
+    root->left->right = new TreeNode(227);
+    root->right->right = new TreeNode(911);
+    ASSERT_EQ(getMinimumDifference(root), 9);
 }

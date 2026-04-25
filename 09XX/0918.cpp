@@ -26,25 +26,20 @@ int maxSubarraySumCircular(const vector<int>& nums) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> nums = {1, -2, 3, -2};
-        ASSERT_EQ(maxSubarraySumCircular(nums), 3);
-    }
-    {
-        vector<int> nums = {5, -3, 5};
-        ASSERT_EQ(maxSubarraySumCircular(nums), 10);
-    }
-    {
-        vector<int> nums = {-3, -2, -3};
-        ASSERT_EQ(maxSubarraySumCircular(nums), -2);
-    }
-    {
-        vector<int> nums = {3, -1, 2, -1};
-        ASSERT_EQ(maxSubarraySumCircular(nums), 4);
-    }
-    {
-        vector<int> nums = {3, -2, 2, -3};
-        ASSERT_EQ(maxSubarraySumCircular(nums), 3);
-    }
-    return 0;
+    vector<int> nums;
+
+    nums = {1, -2, 3, -2};
+    ASSERT_EQ(maxSubarraySumCircular(nums), 3);
+
+    nums = {5, -3, 5};
+    ASSERT_EQ(maxSubarraySumCircular(nums), 10);
+
+    nums = {-3, -2, -3};
+    ASSERT_EQ(maxSubarraySumCircular(nums), -2);
+
+    nums = {3, -1, 2, -1};
+    ASSERT_EQ(maxSubarraySumCircular(nums), 4);
+
+    nums = {3, -2, 2, -3};
+    ASSERT_EQ(maxSubarraySumCircular(nums), 3);
 }

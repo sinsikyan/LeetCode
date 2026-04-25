@@ -2,51 +2,41 @@
 using namespace std;
 #include "nodes.hpp"
 
-vector<TreeNode*> getchildren(vector<TreeNode*> parents){
-	vector<TreeNode*> re;
-	for(TreeNode* parent:parents){
-		if (parent->left) re.push_back(parent->left);
-		if (parent->right) re.push_back(parent->right);
-	}
-	return re;
-}
-
 vector<int> rightSideView(TreeNode* root) {
+    if (!root) return {};
 
-	vector<TreeNode*> children;
-	if(!root) return {}; else children.push_back(root);
-	vector<int> vals;
+    vector<TreeNode*> currentLevel;
+    currentLevel.push_back(root);
+    vector<int> view;
 
-	while(children.size()>0){
-		vals.push_back( children.back()->val );
-		children = getchildren(children);
-	}
+    while (!currentLevel.empty()) {
+        view.push_back(currentLevel.back()->val); // rightmost node at current level
+        vector<TreeNode*> nextLevel;
+        for (TreeNode* node : currentLevel) {
+            if (node->left) nextLevel.push_back(node->left);
+            if (node->right) nextLevel.push_back(node->right);
+        }
+        currentLevel = nextLevel;
+    }
 
-	return vals;
+    return view;
 }
 
 #include "assert.hpp"
 
 int main() {
-    {
-        TreeNode* root = new TreeNode(1);
-        root->left = new TreeNode(2);
-        root->right = new TreeNode(3);
-        root->left->right = new TreeNode(5);
-        root->right->right = new TreeNode(4);
-        vector<int> expected = {1, 3, 4};
-        ASSERT_EQ(rightSideView(root), expected);
-    }
-    {
-        TreeNode* root = new TreeNode(1);
-        root->right = new TreeNode(3);
-        vector<int> expected = {1, 3};
-        ASSERT_EQ(rightSideView(root), expected);
-    }
-    {
-        TreeNode* root = nullptr;
-        vector<int> expected = {};
-        ASSERT_EQ(rightSideView(root), expected);
-    }
-    return 0;
+    TreeNode *root;
+    vector<int> expected;
+
+    root = TreeNode::fromStr("1, 2, 3, null, 5, null, 4");
+    expected = {1, 3, 4};
+    ASSERT_EQ(rightSideView(root), expected);
+    
+    root = TreeNode::fromStr("1, null, 3");
+    expected = {1, 3};
+    ASSERT_EQ(rightSideView(root), expected);
+    
+    root = nullptr;
+    expected = {};
+    ASSERT_EQ(rightSideView(root), expected);
 }

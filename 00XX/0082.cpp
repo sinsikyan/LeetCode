@@ -18,25 +18,18 @@ ListNode* deleteDuplicates(ListNode* head) {
 #include "assert.hpp"
 
 int main() {
-    {
-        ListNode* head = new ListNode(1, new ListNode(2, new ListNode(3, new ListNode(3, new ListNode(4, new ListNode(4, new ListNode(5)))))));
-        ListNode* result = deleteDuplicates(head);
-        ASSERT_EQ(result->val, 1);
-        ASSERT_EQ(result->next->val, 2);
-        ASSERT_EQ(result->next->next->val, 5);
-        ASSERT_EQ(result->next->next->next, nullptr);
-    }
-    {
-        ListNode* head = new ListNode(1, new ListNode(1, new ListNode(1, new ListNode(2, new ListNode(3)))));
-        ListNode* result = deleteDuplicates(head);
-        ASSERT_EQ(result->val, 2);
-        ASSERT_EQ(result->next->val, 3);
-        ASSERT_EQ(result->next->next, nullptr);
-    }
-    {
-        ListNode* head = new ListNode(1, new ListNode(1));
-        ListNode* result = deleteDuplicates(head);
-        ASSERT_EQ(result, nullptr);
-    }
-    return 0;
+    ListNode *head, *expected;
+
+    head = ListNode::fromVec({1, 2, 3, 3, 4, 4, 5});
+    expected = ListNode::fromVec({1, 2, 5});
+    ASSERT_CLONE(deleteDuplicates(head), expected);
+
+    head = ListNode::fromVec({1, 1, 2, 3});
+    expected = ListNode::fromVec({2, 3});
+    ASSERT_CLONE(deleteDuplicates(head), expected);
+
+    head = ListNode::fromVec({1, 1});
+    expected = nullptr;
+    ASSERT_CLONE(deleteDuplicates(head), expected);
+
 }

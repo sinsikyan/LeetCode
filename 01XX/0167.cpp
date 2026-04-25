@@ -23,17 +23,17 @@ vector<int> twoSum(vector<int>& numbers, int target) {
 #include "assert.hpp"
 
 int main() {
-    vector<int> nums1 = {2, 7, 11, 15};
-    int target1 = 9;
-    ASSERT_EQ(twoSum(nums1, target1), vector<int>({1, 2}));
+	vector<int> nums, expected;
 
-    vector<int> nums2 = {2, 3, 4};
-    int target2 = 6;
-    ASSERT_EQ(twoSum(nums2, target2), vector<int>({1, 3}));
+    nums = {2, 7, 11, 15};
+    expected = {1, 2};
+    ASSERT_EQ(twoSum(nums, 9), expected);
 
-    vector<int> nums3 = {-1, 0};
-    int target3 = -1;
-    ASSERT_EQ(twoSum(nums3, target3), vector<int>({1, 2}));
+    nums = {2, 3, 4};
+    expected = {1, 3};
+    ASSERT_EQ(twoSum(nums, 6), expected);
 
-    return 0;
+    nums = {-1, 0};
+    expected = {1, 2};
+    ASSERT_EQ(twoSum(nums, -1), expected);
 }

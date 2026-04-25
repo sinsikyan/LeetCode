@@ -49,5 +49,4 @@ int main() {
     ASSERT_EQ(strStr("aaaaa", "bba"), -1);
     ASSERT_EQ(strStr("a", "a"), 0);
     ASSERT_EQ(strStr("mississippi", "issip"), 4);
-    return 0;
 }

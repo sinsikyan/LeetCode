@@ -1,45 +1,44 @@
 #include "nodes.hpp"
 
 ListNode* rotateRight(ListNode* head, int k) {
-    if (head==nullptr or head->next==nullptr) return head;
-    ListNode* ptr=head;
-    int n=1;
-    while(ptr->next!=nullptr){
-        n++; ptr=ptr->next;
+    if (!head || !head->next) return head;
+
+    // Compute the length and connect tail to head
+    ListNode* tail = head;
+    int n = 1;
+    while (tail->next) {
+        tail = tail->next;
+        n++;
     }
-    ptr->next=head;
-    n-=(k%n)+1;
-    ptr=head;
-    while(n-->0) {
-        ptr=ptr->next;
+    tail->next = head; // Make it circular
+
+    // Calculate the effective rotation
+    int rotations = k % n;
+    int stepsToNewHead = n - rotations;
+
+    // Move to the node before the new head
+    ListNode* newTail = head;
+    for (int i = 1; i < stepsToNewHead; ++i) {
+        newTail = newTail->next;
     }
-    head=ptr->next;
-    ptr->next=nullptr;
-    return head;
+
+    // Set new head and break the circle
+    ListNode* newHead = newTail->next;
+    newTail->next = nullptr;
+
+    return newHead;
 }
 
 #include "assert.hpp"
 
 int main() {
-    {
-        ListNode* head = new ListNode(1, new ListNode(2, new ListNode(3, new ListNode(4, new ListNode(5)))));
-        int k = 2;
-        ListNode* result = rotateRight(head, k);
-        ASSERT_EQ(result->val, 4);
-        ASSERT_EQ(result->next->val, 5);
-        ASSERT_EQ(result->next->next->val, 1);
-        ASSERT_EQ(result->next->next->next->val, 2);
-        ASSERT_EQ(result->next->next->next->next->val, 3);
-        ASSERT_EQ(result->next->next->next->next->next, nullptr);
-    }
-    {
-        ListNode* head = new ListNode(0, new ListNode(1, new ListNode(2)));
-        int k = 4;
-        ListNode* result = rotateRight(head, k);
-        ASSERT_EQ(result->val, 2);
-        ASSERT_EQ(result->next->val, 0);
-        ASSERT_EQ(result->next->next->val, 1);
-        ASSERT_EQ(result->next->next->next, nullptr);
-    }
-    return 0;
+    ListNode *head, *expected;
+
+    head = ListNode::fromVec({1, 2, 3, 4, 5});
+    expected = ListNode::fromVec({4, 5, 1, 2, 3});
+    ASSERT_CLONE(rotateRight(head, 2), expected);
+
+    head = ListNode::fromVec({0, 1, 2});
+    expected = ListNode::fromVec({2, 0, 1});
+    ASSERT_CLONE(rotateRight(head, 4), expected);
 }

@@ -2,6 +2,7 @@
 #include <iostream>
 #include <type_traits>
 #include <filesystem>
+using namespace std;
 
 #define ASSERT_TRUE(cond) _assert_true((cond), #cond, __FILE__ , __LINE__)
 #define ASSERT_FALSE(cond) _assert_false((cond), #cond, __FILE__ , __LINE__)
@@ -120,17 +121,64 @@ inline void _assert_clone(
     const char* lhs_str, const char* rhs_str,
     const char* file, int line
 ) {
-    string filename = std::filesystem::path(file).filename().string();
-    // Ensure both are pointers
-    if constexpr (!std::is_pointer_v<L> || !std::is_pointer_v<R>) {
+    std::string filename = std::filesystem::path(file).filename().string();
+
+    constexpr bool lhs_is_ptr     = std::is_pointer_v<L>;
+    constexpr bool lhs_is_nullptr = std::is_same_v<L, std::nullptr_t>;
+    constexpr bool rhs_is_ptr     = std::is_pointer_v<R>;
+    constexpr bool rhs_is_nullptr = std::is_same_v<R, std::nullptr_t>;
+
+    // Type check
+    if constexpr ((!lhs_is_ptr && !lhs_is_nullptr) || (!rhs_is_ptr && !rhs_is_nullptr)) {
         TestReport::count_fail();
         std::cerr << filename << " Line " << line
                   << " type error: " << lhs_str << " or " << rhs_str
-                  << " is not a pointer\n";
+                  << " is not a pointer or nullptr\n";
         return;
     }
 
-    // Handle null pointers
+    // Both nullptr_t
+    if constexpr (lhs_is_nullptr && rhs_is_nullptr) {
+        TestReport::count_pass();
+        std::cout << filename << " Line " << line
+                  << " passed: " << lhs_str << " == " << rhs_str
+                  << " (both null pointers)\n";
+        return;
+    }
+
+    // lhs is nullptr_t
+    if constexpr (lhs_is_nullptr) {
+        if (rhs == nullptr) {
+            TestReport::count_pass();
+            std::cout << filename << " Line " << line
+                      << " passed: " << lhs_str << " == " << rhs_str
+                      << " (both null pointers)\n";
+        } else {
+            TestReport::count_fail();
+            std::cerr << filename << " Line " << line
+                      << " failed: " << lhs_str << " and " << rhs_str
+                      << " (one is null, the other is not)\n";
+        }
+        return;
+    }
+
+    // rhs is nullptr_t
+    if constexpr (rhs_is_nullptr) {
+        if (lhs == nullptr) {
+            TestReport::count_pass();
+            std::cout << filename << " Line " << line
+                      << " passed: " << lhs_str << " == " << rhs_str
+                      << " (both null pointers)\n";
+        } else {
+            TestReport::count_fail();
+            std::cerr << filename << " Line " << line
+                      << " failed: " << lhs_str << " and " << rhs_str
+                      << " (one is null, the other is not)\n";
+        }
+        return;
+    }
+
+    // Both are regular pointers
     if (lhs == nullptr || rhs == nullptr) {
         if (lhs == nullptr && rhs == nullptr) {
             TestReport::count_pass();
@@ -151,11 +199,12 @@ inline void _assert_clone(
         TestReport::count_pass();
         std::cout << filename << " Line " << line
                   << " passed: " << lhs_str << " == " << rhs_str << "\n";
-    } else {
-        TestReport::count_fail();
-        std::cerr << filename << " Line " << line
-                  << " failed: " << lhs_str << " != " << rhs_str << "\n";
-        std::cerr << "\tExpected: " << rhs << std::endl;
-        std::cerr << "\tActually: " << lhs << std::endl;
+        return;
     }
+
+    TestReport::count_fail();
+    std::cerr << filename << " Line " << line
+              << " failed: " << lhs_str << " != " << rhs_str << "\n";
+    std::cerr << "\tExpected: " << *rhs << std::endl;
+    std::cerr << "\tActually: " << *lhs << std::endl;
 }

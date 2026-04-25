@@ -11,14 +11,4 @@ int singleNumber(vector<int>& nums) {
     return  ones ;
 }
 
-#include "assert.hpp"
-
-int main() {
-    vector<int> nums;
-    nums = {2,2,3,2};
-    ASSERT_EQ(singleNumber(nums), 3);
-    nums = {0,1,0,1,0,1,99};
-    ASSERT_EQ(singleNumber(nums), 99);
-    nums = {30000,500,100,30000,100,30000,100};
-    ASSERT_EQ(singleNumber(nums), 500);
-}
+#include "0137.hpp"

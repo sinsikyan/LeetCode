@@ -24,25 +24,18 @@ int minSubArrayLen(int target, vector<int>& nums) {
 #include "assert.hpp"
 
 int main() {
-    vector<int> nums1 = {2,3,1,2,4,3};
-    int target1 = 7;
-    ASSERT_EQ(minSubArrayLen(target1, nums1), 2);
+    vector<int> nums = {2,3,1,2,4,3};
+    ASSERT_EQ(minSubArrayLen(7, nums), 2);
 
-    vector<int> nums2 = {1,4,4};
-    int target2 = 4;
-    ASSERT_EQ(minSubArrayLen(target2, nums2), 1);
+    nums = {1,4,4};
+    ASSERT_EQ(minSubArrayLen(4, nums), 1);
 
-    vector<int> nums3 = {1,1,1,1,1,1,1,1};
-    int target3 = 11;
-    ASSERT_EQ(minSubArrayLen(target3, nums3), 0);
+    nums = {1,1,1,1,1,1,1,1};
+    ASSERT_EQ(minSubArrayLen(11, nums), 0);
 
-    vector<int> nums4 = {1,2,3,4,5};
-    int target4 = 15;
-    ASSERT_EQ(minSubArrayLen(target4, nums4), 5);
+    nums = {1,2,3,4,5};
+    ASSERT_EQ(minSubArrayLen(15, nums), 5);
 
-    vector<int> nums5 = {5,1,3,5,10,7,4,9,2,8};
-    int target5 = 15;
-    ASSERT_EQ(minSubArrayLen(target5, nums5), 2);
-
-    return 0;
+    nums = {5,1,3,5,10,7,4,9,2,8};
+    ASSERT_EQ(minSubArrayLen(15, nums), 2);
 }

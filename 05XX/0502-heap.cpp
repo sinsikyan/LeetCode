@@ -21,18 +21,4 @@ int findMaximizedCapital(int k, int w, vector<int>& profits, vector<int>& capita
     return w;
 }
 
-#include "assert.hpp"
-
-int main() {
-    vector<int> profits, capital;
-
-    profits = {1,2,3};
-    capital = {0,1,1};
-    ASSERT_EQ(findMaximizedCapital(2, 0, profits, capital), 4);
-
-    profits = {1,2,3};
-    capital = {0,1,2};
-    ASSERT_EQ(findMaximizedCapital(3, 0, profits, capital), 6);
-}
-
-
+#include "0502.hpp"

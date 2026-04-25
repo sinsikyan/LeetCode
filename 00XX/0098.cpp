@@ -16,27 +16,14 @@ bool isValidBST(TreeNode* root) {
 #include "assert.hpp"
 
 int main() {
-    {
-        TreeNode* root = new TreeNode(2);
-        root->left = new TreeNode(1);
-        root->right = new TreeNode(3);
-        ASSERT_TRUE(isValidBST(root));
-    }
-    {
-        TreeNode* root = new TreeNode(5);
-        root->left = new TreeNode(1);
-        root->right = new TreeNode(4);
-        root->right->left = new TreeNode(3);
-        root->right->right = new TreeNode(6);
-        ASSERT_FALSE(isValidBST(root));
-    }
-    {
-        TreeNode* root = new TreeNode(10);
-        root->left = new TreeNode(5);
-        root->right = new TreeNode(15);
-        root->right->left = new TreeNode(6);
-        root->right->right = new TreeNode(20);
-        ASSERT_FALSE(isValidBST(root));
-    }
-    return 0;
+    TreeNode *root;
+    
+    root = TreeNode::fromStr("2, 1, 3");
+    ASSERT_TRUE(isValidBST(root));
+
+    root = TreeNode::fromStr("5,1,4,null,null,3,6");
+    ASSERT_FALSE(isValidBST(root));
+
+    root = TreeNode::fromStr("10, 5, 15, null, null, 6, 20");
+    ASSERT_FALSE(isValidBST(root));
 }

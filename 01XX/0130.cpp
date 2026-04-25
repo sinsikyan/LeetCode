@@ -32,43 +32,41 @@ void solve(vector<vector<char>>& board) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<vector<char>> board = {
-            {'X', 'X', 'X', 'X'},
-            {'X', 'O', 'O', 'X'},
-            {'X', 'X', 'O', 'X'},
-            {'X', 'O', 'X', 'X'}
-        };
-        solve(board);
-        vector<vector<char>> expected = {
-            {'X', 'X', 'X', 'X'},
-            {'X', 'X', 'X', 'X'},
-            {'X', 'X', 'X', 'X'},
-            {'X', 'O', 'X', 'X'}
-        };
-        ASSERT_EQ(board, expected);
-    }
-    {
-        vector<vector<char>> board = {
-            {'X'}
-        };
-        solve(board);
-        vector<vector<char>> expected = {
-            {'X'}
-        };
-        ASSERT_EQ(board, expected);
-    }
-    {
-        vector<vector<char>> board = {
-            {'O', 'O'},
-            {'O', 'O'}
-        };
-        solve(board);
-        vector<vector<char>> expected = {
-            {'O', 'O'},
-            {'O', 'O'}
-        };
-        ASSERT_EQ(board, expected);
-    }
-    return 0;
+    vector<vector<char>> board;
+    vector<vector<char>> expected;
+
+    board = {
+        {'X', 'X', 'X', 'X'},
+        {'X', 'O', 'O', 'X'},
+        {'X', 'X', 'O', 'X'},
+        {'X', 'O', 'X', 'X'}
+    };
+    expected = {
+        {'X', 'X', 'X', 'X'},
+        {'X', 'X', 'X', 'X'},
+        {'X', 'X', 'X', 'X'},
+        {'X', 'O', 'X', 'X'}
+    };
+    solve(board);
+    ASSERT_EQ(board, expected);
+    
+    board = {
+        {'X'}
+    };
+    expected = {
+        {'X'}
+    };
+    solve(board);
+    ASSERT_EQ(board, expected);
+    
+    board = {
+        {'O', 'O'},
+        {'O', 'O'}
+    };
+    expected = {
+        {'O', 'O'},
+        {'O', 'O'}
+    };
+    solve(board);
+    ASSERT_EQ(board, expected);
 }

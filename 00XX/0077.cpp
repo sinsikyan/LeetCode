@@ -24,21 +24,18 @@ vector<vector<int>> combine(int n, int k) {
 #include "assert.hpp"
 
 int main() {
-    {
-        int n = 4, k = 2;
-        vector<vector<int>> expected = {
-            {1,2},{1,3},{1,4},
-            {2,3},{2,4},
-            {3,4}
-        };
-        ASSERT_EQ(combine(n, k), expected);
-    }
-    {
-        int n = 1, k = 1;
-        vector<vector<int>> expected = {
-            {1}
-        };
-        ASSERT_EQ(combine(n, k), expected);
-    }
-    return 0;
+    vector<vector<int>> expected;
+
+    expected = {
+        {1,2},{1,3},{1,4},
+        {2,3},{2,4},
+        {3,4}
+    };
+    ASSERT_EQ(combine(4, 2), expected);
+
+    expected = {
+        {1}
+    };
+    ASSERT_EQ(combine(1, 1), expected);
+
 }

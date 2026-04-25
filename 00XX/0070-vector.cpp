@@ -9,8 +9,4 @@ int climbStairs(int n) {
     return dp[n];
 }
 
-#include "assert.hpp"
-
-int main() {
-    ASSERT_EQ(climbStairs(45), 1836311903);
-}
+#include "0070.hpp"

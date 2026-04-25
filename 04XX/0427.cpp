@@ -1,5 +1,6 @@
 #include <vector>
 #include "nodes.hpp"
+#define Node QuadNode
 using namespace std;
 
 bool isUniform(vector<vector<int>>& grid, int x, int y, int size) {
@@ -33,34 +34,19 @@ Node* construct(vector<vector<int>>& grid) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<vector<int>> grid = {
-            {0, 0, 1, 1},
-            {0, 0, 1, 1},
-            {1, 1, 0, 0},
-            {1, 1, 0, 0}
-        };
-        Node* result = construct(grid);
+    vector<vector<int>> grid;
 
-        Node* expected = new Node(true, false,
-            new Node(false, true),
-            new Node(true, true),
-            new Node(true, true),
-            new Node(false, true)
-        );
+    grid = {
+        {0, 0, 1, 1},
+        {0, 0, 1, 1},
+        {1, 1, 0, 0},
+        {1, 1, 0, 0}
+    };
+    ASSERT_CLONE(construct(grid), Node::fromMatrix({{0,1}, {1,0}}));
 
-        ASSERT_CLONE(result, expected);
-    }
-    {
-        vector<vector<int>> grid = {
-            {1, 1},
-            {1, 1}
-        };
-        Node* result = construct(grid);
-
-        Node* expected = new Node(true, true);
-
-        ASSERT_CLONE(result, expected);
-    }
-    return 0;
+    grid = {
+        {1, 1},
+        {1, 1}
+    };
+    ASSERT_CLONE(construct(grid), new Node(1));
 }

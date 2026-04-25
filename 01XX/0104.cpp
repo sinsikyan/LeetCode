@@ -10,20 +10,14 @@ int maxDepth(TreeNode* node) {
 #include "assert.hpp"
 
 int main() {
-    {
-        TreeNode* root = new TreeNode(3);
-        root->left = new TreeNode(9);
-        root->right = new TreeNode(20, new TreeNode(15), new TreeNode(7));
-        ASSERT_EQ(maxDepth(root), 3);
-    }
-    {
-        TreeNode* root = new TreeNode(1);
-        root->right = new TreeNode(2);
-        ASSERT_EQ(maxDepth(root), 2);
-    }
-    {
-        TreeNode* root = nullptr;
-        ASSERT_EQ(maxDepth(root), 0);
-    }
-    return 0;
+    TreeNode *root;
+
+    root = TreeNode::fromStr("3, 9, 20, null, null, 15, 7");
+    ASSERT_EQ(maxDepth(root), 3);
+
+    root = TreeNode::fromStr("1, null, 2");
+    ASSERT_EQ(maxDepth(root), 2);
+
+    root = nullptr;
+    ASSERT_EQ(maxDepth(root), 0);
 }

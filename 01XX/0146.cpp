@@ -37,25 +37,21 @@ public:
 #include "assert.hpp"
 
 int main() {
-    {
-        LRUCache lruCache(2);
-        lruCache.put(1, 1);
-        lruCache.put(2, 2);
-        ASSERT_EQ(lruCache.get(1), 1);       // returns 1
-        lruCache.put(3, 3);                  // evicts key 2
-        ASSERT_EQ(lruCache.get(2), -1);      // returns -1 (not found)
-        lruCache.put(4, 4);                  // evicts key 1
-        ASSERT_EQ(lruCache.get(1), -1);      // returns -1 (not found)
-        ASSERT_EQ(lruCache.get(3), 3);       // returns 3
-        ASSERT_EQ(lruCache.get(4), 4);       // returns 4
-    }
-    {
-        LRUCache lruCache(1);
-        lruCache.put(2, 1);
-        ASSERT_EQ(lruCache.get(2), 1);       // returns 1
-        lruCache.put(3, 2);                  // evicts key 2
-        ASSERT_EQ(lruCache.get(2), -1);      // returns -1 (not found)
-        ASSERT_EQ(lruCache.get(3), 2);       // returns 2
-    }
-    return 0;
+    LRUCache lruCache = LRUCache(2);
+    lruCache.put(1, 1);
+    lruCache.put(2, 2);
+    ASSERT_EQ(lruCache.get(1), 1);       // returns 1
+    lruCache.put(3, 3);                  // evicts key 2
+    ASSERT_EQ(lruCache.get(2), -1);      // returns -1 (not found)
+    lruCache.put(4, 4);                  // evicts key 1
+    ASSERT_EQ(lruCache.get(1), -1);      // returns -1 (not found)
+    ASSERT_EQ(lruCache.get(3), 3);       // returns 3
+    ASSERT_EQ(lruCache.get(4), 4);       // returns 4
+    
+    lruCache = LRUCache(1);
+    lruCache.put(2, 1);
+    ASSERT_EQ(lruCache.get(2), 1);       // returns 1
+    lruCache.put(3, 2);                  // evicts key 2
+    ASSERT_EQ(lruCache.get(2), -1);      // returns -1 (not found)
+    ASSERT_EQ(lruCache.get(3), 2);       // returns 2
 }

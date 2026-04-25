@@ -41,33 +41,32 @@ void setZeroes(vector<vector<int>>& matrix) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<vector<int>> matrix = {
-            {1, 1, 1},
-            {1, 0, 1},
-            {1, 1, 1}
-        };
-        vector<vector<int>> expected = {
-            {1, 0, 1},
-            {0, 0, 0},
-            {1, 0, 1}
-        };
-        setZeroes(matrix);
-        ASSERT_EQ(matrix, expected);
-    }
-    {
-        vector<vector<int>> matrix = {
-            {0, 1, 2, 0},
-            {3, 4, 5, 2},
-            {1, 3, 1, 5}
-        };
-        vector<vector<int>> expected = {
-            {0, 0, 0, 0},
-            {0, 4, 5, 0},
-            {0, 3, 1, 0}
-        };
-        setZeroes(matrix);
-        ASSERT_EQ(matrix, expected);
-    }
-    return 0;
+    vector<vector<int>> matrix, expected;
+
+    matrix = {
+        {1, 1, 1},
+        {1, 0, 1},
+        {1, 1, 1}
+    };
+    expected = {
+        {1, 0, 1},
+        {0, 0, 0},
+        {1, 0, 1}
+    };
+    setZeroes(matrix);
+    ASSERT_EQ(matrix, expected);
+    
+    matrix = {
+        {0, 1, 2, 0},
+        {3, 4, 5, 2},
+        {1, 3, 1, 5}
+    };
+    expected = {
+        {0, 0, 0, 0},
+        {0, 4, 5, 0},
+        {0, 3, 1, 0}
+    };
+    setZeroes(matrix);
+    ASSERT_EQ(matrix, expected);
+
 }

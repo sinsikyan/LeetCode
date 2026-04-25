@@ -24,15 +24,13 @@ int canCompleteCircuit(std::vector<int>& gas, std::vector<int>& cost) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> gas = {1, 2, 3, 4, 5};
-        vector<int> cost = {3, 4, 5, 1, 2};
-        ASSERT_EQ(canCompleteCircuit(gas, cost), 3);
-    }
-    {
-        vector<int> gas = {2, 3, 4};
-        vector<int> cost = {3, 4, 3};
-        ASSERT_EQ(canCompleteCircuit(gas, cost), -1);
-    }
-    return 0;
+	vector<int> gas, cost;
+
+	gas = {1, 2, 3, 4, 5};
+	cost = {3, 4, 5, 1, 2};
+	ASSERT_EQ(canCompleteCircuit(gas, cost), 3);
+
+	gas = {2, 3, 4};
+	cost = {3, 4, 3};
+	ASSERT_EQ(canCompleteCircuit(gas, cost), -1);
 }

@@ -9,25 +9,21 @@ bool isSameTree(TreeNode* p, TreeNode* q) {
 #include "assert.hpp"
 
 int main() {
-    {
-        TreeNode* p = new TreeNode(1, new TreeNode(2), new TreeNode(3));
-        TreeNode* q = new TreeNode(1, new TreeNode(2), new TreeNode(3));
-        ASSERT_TRUE(isSameTree(p, q));
-    }
-    {
-        TreeNode* p = new TreeNode(1, new TreeNode(2), nullptr);
-        TreeNode* q = new TreeNode(1, nullptr, new TreeNode(2));
-        ASSERT_FALSE(isSameTree(p, q));
-    }
-    {
-        TreeNode* p = new TreeNode(1, new TreeNode(2), new TreeNode(1));
-        TreeNode* q = new TreeNode(1, new TreeNode(1), new TreeNode(2));
-        ASSERT_FALSE(isSameTree(p, q));
-    }
-    {
-        TreeNode* p = nullptr;
-        TreeNode* q = nullptr;
-        ASSERT_TRUE(isSameTree(p, q));
-    }
-    return 0;
+    TreeNode *p, *q;
+
+    p = TreeNode::fromStr("1, 2, 3");
+    q = TreeNode::fromStr("1, 2, 3");
+    ASSERT_TRUE(isSameTree(p, q));
+
+    p = TreeNode::fromStr("1, 2, null");
+    q = TreeNode::fromStr("1, null, 2");
+    ASSERT_FALSE(isSameTree(p, q));
+
+    p = TreeNode::fromStr("1, 2, 1");
+    q = TreeNode::fromStr("1, 1, 2");
+    ASSERT_FALSE(isSameTree(p, q));
+
+    p = nullptr;
+    q = nullptr;
+    ASSERT_TRUE(isSameTree(p, q));
 }

@@ -18,25 +18,20 @@ string largestNumber(vector<int>& nums) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> nums = {10,2};
-        ASSERT_EQ(largestNumber(nums), "210");
-    }
-    {
-        vector<int> nums = {3,30,34,5,9};
-        ASSERT_EQ(largestNumber(nums), "9534330");
-    }
-    {
-        vector<int> nums = {1};
-        ASSERT_EQ(largestNumber(nums), "1");
-    }
-    {
-        vector<int> nums = {10};
-        ASSERT_EQ(largestNumber(nums), "10");
-    }
-    {
-        vector<int> nums = {0,0};
-        ASSERT_EQ(largestNumber(nums), "0");
-    }
-    return 0;
+    vector<int> nums;
+
+    nums = {10,2};
+    ASSERT_EQ(largestNumber(nums), "210");
+    
+    nums = {3,30,34,5,9};
+    ASSERT_EQ(largestNumber(nums), "9534330");
+    
+    nums = {1};
+    ASSERT_EQ(largestNumber(nums), "1");
+    
+    nums = {10};
+    ASSERT_EQ(largestNumber(nums), "10");
+    
+    nums = {0,0};
+    ASSERT_EQ(largestNumber(nums), "0");
 }

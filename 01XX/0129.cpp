@@ -19,23 +19,15 @@ int sumNumbers(TreeNode* root) {
 #include "assert.hpp"
 
 int main() {
-    {
-        TreeNode* root = new TreeNode(1);
-        root->left = new TreeNode(2);
-        root->right = new TreeNode(3);
-        ASSERT_EQ(sumNumbers(root), 25); // 12 + 13 = 25
-    }
-    {
-        TreeNode* root = new TreeNode(4);
-        root->left = new TreeNode(9);
-        root->right = new TreeNode(0);
-        root->left->left = new TreeNode(5);
-        root->left->right = new TreeNode(1);
-        ASSERT_EQ(sumNumbers(root), 1026); // 495 + 491 + 40 = 1026
-    }
-    {
-        TreeNode* root = nullptr;
-        ASSERT_EQ(sumNumbers(root), 0);
-    }
-    return 0;
+    TreeNode* root;
+
+    root = TreeNode::fromStr("1,2,3");
+    ASSERT_EQ(sumNumbers(root), 25); // 12 + 13 = 25
+
+    root = TreeNode::fromStr("4,9,0,5,1");
+    ASSERT_EQ(sumNumbers(root), 1026); // 495 + 491 + 40 = 1026
+    
+    root = nullptr;
+    ASSERT_EQ(sumNumbers(root), 0);
+
 }

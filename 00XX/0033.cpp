@@ -1,28 +1,33 @@
 #include <vector>
-
 using namespace std;
 
-int search(vector<int>& nums, int target, int start, int end) {
-    int mid = (start + end) / 2;
-    if (nums[mid] == target) return mid;
-    if (start +1 == end) return -1;
-    if (nums[start] < nums[mid]) {
-        if (target >= nums[start] && target < nums[mid]) {
-            return search(nums, target, start, mid);
-        } else {
-            return search(nums, target, mid, end);
-        }
-    } else {
-        if (target > nums[mid] && target <= nums[end - 1]) {
-            return search(nums, target, mid, end);
-        } else {
-            return search(nums, target, start, mid);
+int search(vector<int>& nums, int target) {
+    int start = 0, end = nums.size();
+
+    while (start < end) {
+        int mid = (start + end) / 2;
+
+        if (nums[mid] == target) return mid;
+
+        // Left half is sorted
+        if (nums[start] <= nums[mid]) {
+            if (target >= nums[start] && target < nums[mid]) {
+                end = mid;  // search left
+            } else {
+                start = mid + 1;  // search right
+            }
+        } 
+        // Right half is sorted
+        else {
+            if (target > nums[mid] && target <= nums[end - 1]) {
+                start = mid + 1;  // search right
+            } else {
+                end = mid;  // search left
+            }
         }
     }
-}
 
-int search(vector<int>& nums, int target) {
-    return search(nums, target, 0, nums.size());
+    return -1;
 }
 
 #include "assert.hpp"

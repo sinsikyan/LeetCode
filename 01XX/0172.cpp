@@ -13,8 +13,6 @@ int trailingZeroes(int n){
 #include "assert.hpp"
 
 int main() {
-    int n;
-
     ASSERT_EQ(trailingZeroes(30), 7);
     ASSERT_EQ(trailingZeroes(3), 0);
     ASSERT_EQ(trailingZeroes(5), 1);

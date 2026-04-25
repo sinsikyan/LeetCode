@@ -43,23 +43,22 @@ vector<int> spiralOrder(vector<vector<int>>& matrix) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<vector<int>> matrix = {
-            {1, 2, 3},
-            {4, 5, 6},
-            {7, 8, 9}
-        };
-        vector<int> expected = {1, 2, 3, 6, 9, 8, 7, 4, 5};
-        ASSERT_EQ(spiralOrder(matrix), expected);
-    }
-    {
-        vector<vector<int>> matrix = {
-            {1, 2, 3, 4},
-            {5, 6, 7, 8},
-            {9,10,11,12}
-        };
-        vector<int> expected = {1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7};
-        ASSERT_EQ(spiralOrder(matrix), expected);
-    }
-    return 0;
+	vector<vector<int>> matrix;
+	vector<int> expected;
+
+	matrix = {
+		{1, 2, 3},
+		{4, 5, 6},
+		{7, 8, 9}
+	};
+	expected = {1, 2, 3, 6, 9, 8, 7, 4, 5};
+	ASSERT_EQ(spiralOrder(matrix), expected);
+
+	matrix = {
+		{1, 2, 3, 4},
+		{5, 6, 7, 8},
+		{9,10,11,12}
+	};
+	expected = {1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7};
+	ASSERT_EQ(spiralOrder(matrix), expected);
 }

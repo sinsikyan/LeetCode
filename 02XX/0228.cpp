@@ -33,30 +33,23 @@ vector<string> summaryRanges(vector<int>& nums) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> nums = {0, 1, 2, 4, 5, 7};
-        vector<string> expected = {"0->2", "4->5", "7"};
-        ASSERT_EQ(summaryRanges(nums), expected);
-    }
-    {
-        vector<int> nums = {0, 2, 3, 4, 6, 8, 9};
-        vector<string> expected = {"0", "2->4", "6", "8->9"};
-        ASSERT_EQ(summaryRanges(nums), expected);
-    }
-    {
-        vector<int> nums = {};
-        vector<string> expected = {};
-        ASSERT_EQ(summaryRanges(nums), expected);
-    }
-    {
-        vector<int> nums = {-1};
-        vector<string> expected = {"-1"};
-        ASSERT_EQ(summaryRanges(nums), expected);
-    }
-    {
-        vector<int> nums = {0};
-        vector<string> expected = {"0"};
-        ASSERT_EQ(summaryRanges(nums), expected);
-    }
-    return 0;
+    vector<int> nums = {0, 1, 2, 4, 5, 7};
+    vector<string> expected = {"0->2", "4->5", "7"};
+    ASSERT_EQ(summaryRanges(nums), expected);
+
+    nums = {0, 2, 3, 4, 6, 8, 9};
+    expected = {"0", "2->4", "6", "8->9"};
+    ASSERT_EQ(summaryRanges(nums), expected);
+
+    nums = {};
+    expected = {};
+    ASSERT_EQ(summaryRanges(nums), expected);
+
+    nums = {-1};
+    expected = {"-1"};
+    ASSERT_EQ(summaryRanges(nums), expected);
+
+    nums = {0};
+    expected = {"0"};
+    ASSERT_EQ(summaryRanges(nums), expected);
 }

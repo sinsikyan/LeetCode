@@ -52,25 +52,29 @@ vector<string> fullJustify(vector<string>& words, int maxWidth) {
 #include "assert.hpp"
 
 int main() {
-    vector<string> words1 = {"This", "is", "an", "example", "of", "text", "justification."};
-    vector<string> expected1 = {
+	vector<string> words;
+	vector<string> expected;
+
+	words = {"This", "is", "an", "example", "of", "text", "justification."};
+	expected = {
         "This    is    an",
         "example  of text",
         "justification.  "
     };
-    ASSERT_EQ(fullJustify(words1, 16), expected1);
+	ASSERT_EQ(fullJustify(words, 16), expected);
 
-    vector<string> words2 = {"What","must","be","acknowledgment","shall","be"};
-    vector<string> expected2 = {
+
+    words = {"What","must","be","acknowledgment","shall","be"};
+    expected = {
         "What   must   be",
         "acknowledgment  ",
         "shall be        "
     };
-    ASSERT_EQ(fullJustify(words2, 16), expected2);
+    ASSERT_EQ(fullJustify(words, 16), expected);
 
-    vector<string> words3 = {"Science","is","what","we","understand","well","enough","to","explain",
-                             "to","a","computer.","Art","is","everything","else","we","do"};
-    vector<string> expected3 = {
+    words = {"Science","is","what","we","understand","well","enough","to","explain",
+             "to","a","computer.","Art","is","everything","else","we","do"};
+    expected = {
         "Science  is  what we",
         "understand      well",
         "enough to explain to",
@@ -78,7 +82,5 @@ int main() {
         "everything  else  we",
         "do                  "
     };
-    ASSERT_EQ(fullJustify(words3, 20), expected3);
-
-    return 0;
+    ASSERT_EQ(fullJustify(words, 20), expected);
 }

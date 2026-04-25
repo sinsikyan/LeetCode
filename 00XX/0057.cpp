@@ -3,57 +3,62 @@
 using namespace std;
 
 vector<vector<int>> insert(vector<vector<int>>& intervals, vector<int>& newInterval) {
-	vector<vector<int>> ans;
+    vector<vector<int>> ans;
+    int i = 0;
+    int n = intervals.size();
 
-	for (int i = 0; i < intervals.size();i++) {
-		if (newInterval[1] < intervals[i][0]) {
-			ans.push_back(newInterval);
-			ans.insert(ans.end(), intervals.begin() + i, intervals.end());
-			return ans;
-		}
-		else if (newInterval[0] > intervals[i][1]) {
-			ans.push_back(intervals[i]);
-		}
-		else
-			newInterval = { min(newInterval[0],intervals[i][0]), max(newInterval[1], intervals[i][1]) };
-	}
-	
-	ans.push_back(newInterval);
-	return ans;
+    // Add all intervals before newInterval
+    while (i < n && intervals[i][1] < newInterval[0]) {
+        ans.push_back(intervals[i]);
+        ++i;
+    }
+
+    // Merge overlapping intervals
+    while (i < n && intervals[i][0] <= newInterval[1]) {
+        newInterval[0] = min(newInterval[0], intervals[i][0]);
+        newInterval[1] = max(newInterval[1], intervals[i][1]);
+        ++i;
+    }
+    ans.push_back(newInterval);
+
+    // Add remaining intervals
+    while (i < n) {
+        ans.push_back(intervals[i]);
+        ++i;
+    }
+
+    return ans;
 }
 
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<vector<int>> intervals = { {1,3},{6,9} };
-        vector<int> newInterval = { 2,5 };
-        vector<vector<int>> expected = { {1,5},{6,9} };
-        ASSERT_EQ(insert(intervals, newInterval), expected);
-    }
-    {
-        vector<vector<int>> intervals = { {1,2},{3,5},{6,7},{8,10},{12,16} };
-        vector<int> newInterval = { 4,8 };
-        vector<vector<int>> expected = { {1,2},{3,10},{12,16} };
-        ASSERT_EQ(insert(intervals, newInterval), expected);
-    }
-    {
-        vector<vector<int>> intervals = {};
-        vector<int> newInterval = { 5,7 };
-        vector<vector<int>> expected = { {5,7} };
-        ASSERT_EQ(insert(intervals, newInterval), expected);
-    }
-    {
-        vector<vector<int>> intervals = { {1,5} };
-        vector<int> newInterval = { 2,3 };
-        vector<vector<int>> expected = { {1,5} };
-        ASSERT_EQ(insert(intervals, newInterval), expected);
-    }
-    {
-        vector<vector<int>> intervals = { {1,5} };
-        vector<int> newInterval = { 6,8 };
-        vector<vector<int>> expected = { {1,5},{6,8} };
-        ASSERT_EQ(insert(intervals, newInterval), expected);
-    }
-    return 0;
+    vector<vector<int>> intervals;
+    vector<int> newInterval;
+    vector<vector<int>> expected;
+
+    intervals = { {1,3},{6,9} };
+    newInterval = { 2,5 };
+    expected = { {1,5},{6,9} };
+    ASSERT_EQ(insert(intervals, newInterval), expected);
+
+    intervals = { {1,2},{3,5},{6,7},{8,10},{12,16} };
+    newInterval = { 4,8 };
+    expected = { {1,2},{3,10},{12,16} };
+    ASSERT_EQ(insert(intervals, newInterval), expected);
+
+    intervals = {};
+    newInterval = { 5,7 };
+    expected = { {5,7} };
+    ASSERT_EQ(insert(intervals, newInterval), expected);
+
+    intervals = { {1,5} };
+    newInterval = { 2,3 };
+    expected = { {1,5} };
+    ASSERT_EQ(insert(intervals, newInterval), expected);
+
+    intervals = { {1,5} };
+    newInterval = { 6,8 };
+    expected = { {1,5},{6,8} };
+    ASSERT_EQ(insert(intervals, newInterval), expected);
 }

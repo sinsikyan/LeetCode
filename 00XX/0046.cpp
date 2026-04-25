@@ -27,28 +27,30 @@ vector<vector<int>> permute(vector<int>& nums) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> nums = {1,2,3};
-        vector<vector<int>> expected = {
-            {1,2,3},{1,3,2},
-            {2,1,3},{2,3,1},
-            {3,1,2},{3,2,1}
-        };
-        ASSERT_EQ(permute(nums), expected);
-    }
-    {
-        vector<int> nums = {0,1};
-        vector<vector<int>> expected = {
-            {0,1},{1,0}
-        };
-        ASSERT_EQ(permute(nums), expected);
-    }
-    {
-        vector<int> nums = {1};
-        vector<vector<int>> expected = {
-            {1}
-        };
-        ASSERT_EQ(permute(nums), expected);
-    }
-    return 0;
+    vector<int> nums;
+    vector<vector<int>> expected;
+
+    nums = {1,2,3};
+    expected = {
+        {1,2,3},
+        {1,3,2},
+        {2,1,3},
+        {2,3,1},
+        {3,1,2},
+        {3,2,1}
+    };
+    ASSERT_EQ(permute(nums), expected);
+
+    nums = {0,1};
+    expected = {
+        {0,1},
+        {1,0}
+    };
+    ASSERT_EQ(permute(nums), expected);
+ 
+    nums = {1};
+    expected = {
+        {1}
+    };
+    ASSERT_EQ(permute(nums), expected);
 }

@@ -23,15 +23,13 @@ ListNode* insertGreatestCommonDivisors(ListNode* head) {
 #include "assert.hpp"
 
 int main() {
-    {
-        ListNode* head = new ListNode(18, new ListNode(6, new ListNode(10, new ListNode(3))));
-        ListNode* expected = new ListNode(18, new ListNode(6, new ListNode(6, new ListNode(2, new ListNode(10, new ListNode(1, new ListNode(3)))))));
-        ASSERT_CLONE(insertGreatestCommonDivisors(head), expected);
-    }
-    {
-        ListNode* head = new ListNode(4);
-        ListNode* expected = new ListNode(4);
-        ASSERT_CLONE(insertGreatestCommonDivisors(head), expected);
-    }
-    return 0;
+	ListNode *head, *expected;
+
+	head = ListNode::fromVec({18, 6, 10, 3});
+	expected = ListNode::fromVec({18, 6, 6, 2, 10, 1, 3});
+	ASSERT_CLONE(insertGreatestCommonDivisors(head), expected);
+
+	head = ListNode::fromVec({4});
+	expected = ListNode::fromVec({4});
+	ASSERT_CLONE(insertGreatestCommonDivisors(head), expected);
 }

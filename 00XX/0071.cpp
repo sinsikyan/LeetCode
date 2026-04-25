@@ -38,29 +38,10 @@ string simplifyPath(string path) {
 #include "assert.hpp"
 
 int main() {
-    {
-        string path = "/home/";
-        ASSERT_EQ(simplifyPath(path), "/home");
-    }
-    {
-        string path = "/../";
-        ASSERT_EQ(simplifyPath(path), "/");
-    }
-    {
-        string path = "/home//foo/";
-        ASSERT_EQ(simplifyPath(path), "/home/foo");
-    }
-    {
-        string path = "/a/./b/../../c/";
-        ASSERT_EQ(simplifyPath(path), "/c");
-    }
-    {
-        string path = "/a/../../b/../c//.//";
-        ASSERT_EQ(simplifyPath(path), "/c");
-    }
-    {
-        string path = "/a//b////c/d//././/..";
-        ASSERT_EQ(simplifyPath(path), "/a/b/c");
-    }
-    return 0;
+    ASSERT_EQ(simplifyPath("/home/"), "/home");
+    ASSERT_EQ(simplifyPath("/../"), "/");
+    ASSERT_EQ(simplifyPath("/home//foo/"), "/home/foo");
+    ASSERT_EQ(simplifyPath("/a/./b/../../c/"), "/c");
+    ASSERT_EQ(simplifyPath("/a/../../b/../c//.//"), "/c");
+    ASSERT_EQ(simplifyPath("/a//b////c/d//././/.."), "/a/b/c");
 }

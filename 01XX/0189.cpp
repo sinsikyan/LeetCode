@@ -22,11 +22,15 @@ void rotate(vector<int>& nums, int k) {
 #include "assert.hpp"
 
 int main() {
-    vector<int> nums1 = {1, 2, 3, 4, 5, 6, 7};
-    rotate(nums1, 3);
-    ASSERT_EQ(nums1, vector<int>({5, 6, 7, 1, 2, 3, 4}));
+    vector<int> nums, expected;
 
-    vector<int> nums2 = {-1, -100, 3, 99};
-    rotate(nums2, 2);
-    ASSERT_EQ(nums2, vector<int>({3, 99, -1, -100}));
+    nums = {1, 2, 3, 4, 5, 6, 7};
+    expected = {5, 6, 7, 1, 2, 3, 4};
+    rotate(nums, 3);
+    ASSERT_EQ(nums, expected);
+
+    nums = {-1, -100, 3, 99};
+    expected = {3, 99, -1, -100};
+    rotate(nums, 2);
+    ASSERT_EQ(nums, expected);
 }

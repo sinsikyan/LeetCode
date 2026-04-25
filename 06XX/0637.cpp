@@ -7,17 +7,20 @@ vector<double> averageOfLevels(TreeNode* root) {
     vector<double> avgs;
     queue<TreeNode*> level;
 
+    if (!root) return avgs; // Handle empty tree
+
     level.push(root);
     while (!level.empty()) {
-        int size =level.size();
-        int sum =0;
-        for (int i=0; i<size; i++) {
-            sum +=level.front()->val;
-            if (level.front()->left) level.push(level.front()->left);
-            if (level.front()->right) level.push(level.front()->right);
+        int size = level.size();
+        double sum = 0; // Use double for sum
+        for (int i = 0; i < size; i++) {
+            TreeNode* node = level.front();
+            sum += node->val;
+            if (node->left) level.push(node->left);
+            if (node->right) level.push(node->right);
             level.pop();
         }
-        avgs.push_back((double)sum /size);
+        avgs.push_back(sum / size);
     }
     return avgs;
 }
@@ -25,21 +28,14 @@ vector<double> averageOfLevels(TreeNode* root) {
 #include "assert.hpp"
 
 int main() {
-    {
-        TreeNode* root = new TreeNode(3);
-        root->left = new TreeNode(9);
-        root->right = new TreeNode(20);
-        root->right->left = new TreeNode(15);
-        root->right->right = new TreeNode(7);
-        vector<double> expected = {3.0, 14.5, 11.0};
-        ASSERT_EQ(averageOfLevels(root), expected);
-    }
-    {
-        TreeNode* root = new TreeNode(5);
-        root->left = new TreeNode(6);
-        root->right = new TreeNode(10);
-        vector<double> expected = {5.0, 8.0};
-        ASSERT_EQ(averageOfLevels(root), expected);
-    }
-    return 0;
+    TreeNode* root;
+    vector<double> expected;
+
+    root = TreeNode::fromStr("3, 9, 20, null, null, 15, 7");
+    expected = {3.0, 14.5, 11.0};
+    ASSERT_EQ(averageOfLevels(root), expected);
+
+    root = TreeNode::fromStr("5, 6, 10");
+    expected = {5.0, 8.0};
+    ASSERT_EQ(averageOfLevels(root), expected);
 }

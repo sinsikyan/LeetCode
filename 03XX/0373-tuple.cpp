@@ -22,21 +22,4 @@ vector<vector<int>> kSmallestPairs(vector<int>& nums1, vector<int>& nums2, int k
     return result;
 }
 
-#include "assert.hpp"
-#include "bencher.hpp"
-
-int main() {
-    BenchScope bencher("vector<tuple> impl");
-    vector<int> nums1, nums2;
-    vector<vector<int>> answer;
-
-    nums1 = {1,7,11};
-    nums2 = {2,4,6};
-    answer = {{1,2}, {1,4}, {1,6}};
-    ASSERT_EQ(kSmallestPairs(nums1, nums2, 3), answer);
-
-    nums1 = {1,1,2};
-    nums2 = {1,2,3};
-    answer = {{1,1}, {1,1}};
-    ASSERT_EQ(kSmallestPairs(nums1, nums2, 2), answer);
-}
+#include "0373.hpp"

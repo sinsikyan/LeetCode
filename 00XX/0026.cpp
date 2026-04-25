@@ -14,11 +14,17 @@ int removeDuplicates(vector<int>& nums) {
 #include "assert.hpp"
 
 int main() {
-    vector<int> nums = {1, 1, 2};
+    vector<int> nums, expected;
+    
+    nums = {1, 1, 2};
+    expected = {1, 2};
     ASSERT_EQ(removeDuplicates(nums), 2);
-    ASSERT_EQ(vector<int>(nums.begin(), nums.begin() + 2), vector<int>({1, 2}));
+    nums.resize(2);
+    ASSERT_EQ(nums, expected);
 
     nums = {0,0,1,1,1,2,2,3,3,4};
+    expected = {0, 1, 2, 3, 4};
     ASSERT_EQ(removeDuplicates(nums), 5);
-    ASSERT_EQ(vector<int>(nums.begin(), nums.begin() + 5), vector<int>({0, 1, 2, 3, 4}));
+    nums.resize(5);
+    ASSERT_EQ(nums, expected);
 }

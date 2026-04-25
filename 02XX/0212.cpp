@@ -67,31 +67,30 @@ vector<string> findWords(vector<vector<char>>& board, vector<string>& words) {
 #include <algorithm>
 
 int main() {
-    {
-        vector<vector<char>> board = {
-            {'o','a','a','n'},
-            {'e','t','a','e'},
-            {'i','h','k','r'},
-            {'i','f','l','v'}
-        };
-        vector<string> words = {"oath","pea","eat","rain"};
-        vector<string> expected = {"oath","eat"};
-        vector<string> result = findWords(board, words);
-        sort(result.begin(), result.end());
-        sort(expected.begin(), expected.end());
-        ASSERT_EQ(result, expected);
-    }
-    {
-        vector<vector<char>> board = {
-            {'a','b'},
-            {'c','d'}
-        };
-        vector<string> words = {"abcb"};
-        vector<string> expected = {};
-        vector<string> result = findWords(board, words);
-        sort(result.begin(), result.end());
-        sort(expected.begin(), expected.end());
-        ASSERT_EQ(result, expected);
-    }
-    return 0;
+    vector<vector<char>> board;
+    vector<string> words, expected, result;
+    
+    board = {
+        {'o','a','a','n'},
+        {'e','t','a','e'},
+        {'i','h','k','r'},
+        {'i','f','l','v'}
+    };
+    words = {"oath","pea","eat","rain"};
+    expected = {"oath","eat"};
+    result = findWords(board, words);
+    sort(result.begin(), result.end());
+    sort(expected.begin(), expected.end());
+    ASSERT_EQ(result, expected);
+    
+    board = {
+        {'a','b'},
+        {'c','d'}
+    };
+    words = {"abcb"};
+    expected = {};
+    result = findWords(board, words);
+    sort(result.begin(), result.end());
+    sort(expected.begin(), expected.end());
+    ASSERT_EQ(result, expected);
 }

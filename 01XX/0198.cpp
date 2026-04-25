@@ -2,14 +2,15 @@
 using namespace std;
 
 int rob(vector<int>& nums) {
-    vector<int> dp;
-    for (int i=0; i<nums.size(); i++) {
-        int op1 = (i-1>=0) ? dp[i-1] : 0;
-        int op2 = (i-2>=0) ? dp[i-2] : 0;
-        op2 += nums[i];
-        dp.push_back(max(op1, op2));
+    if (nums.empty()) return 0;
+    int prev1 = 0; // max till previous house
+    int prev2 = 0; // max till house before previous
+    for (int num : nums) {
+        int temp = max(prev1, prev2 + num);
+        prev2 = prev1;
+        prev1 = temp;
     }
-    return dp.back();
+    return prev1;
 }
 
 #include "assert.hpp"

@@ -26,24 +26,14 @@ vector<vector<int>> levelOrder(TreeNode* root) {
 #include "assert.hpp"
 
 int main() {
-    {
-        TreeNode* root = new TreeNode(3);
-        root->left = new TreeNode(9);
-        root->right = new TreeNode(20);
-        root->right->left = new TreeNode(15);
-        root->right->right = new TreeNode(7);
-        vector<vector<int>> expected = {{3}, {9, 20}, {15, 7}};
-        ASSERT_EQ(levelOrder(root), expected);
-    }
-    {
-        TreeNode* root = new TreeNode(1);
-        root->left = new TreeNode(2);
-        root->right = new TreeNode(3);
-        root->left->left = new TreeNode(4);
-        root->left->right = new TreeNode(5);
-        root->right->right = new TreeNode(6);
-        vector<vector<int>> expected = {{1}, {2, 3}, {4, 5, 6}};
-        ASSERT_EQ(levelOrder(root), expected);
-    }
-    return 0;
+    TreeNode* root;
+    vector<vector<int>> expected;
+
+    root = TreeNode::fromStr("3, 9, 20, null, null, 15, 7");
+    expected = {{3}, {9, 20}, {15, 7}};
+    ASSERT_EQ(levelOrder(root), expected);
+
+    root = TreeNode::fromStr("1, 2, 3, 4, 5, 6");
+    expected = {{1}, {2, 3}, {4, 5, 6}};
+    ASSERT_EQ(levelOrder(root), expected);
 }

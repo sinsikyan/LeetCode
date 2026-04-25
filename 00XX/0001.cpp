@@ -20,22 +20,22 @@ vector<int> twoSum(vector<int>& nums, int target) {
 #include "assert.hpp"
 
 int main() {
-    vector<int> nums, expect;
+    vector<int> nums, expected;
     int target;
 
     nums = {2, 7, 11, 15};
     target = 9;
-    expect = {0, 1};
-    ASSERT_EQ(twoSum(nums, target), expect);
+    expected = {0, 1};
+    ASSERT_EQ(twoSum(nums, target), expected);
     
     nums = {3, 2, 4};
     target = 6;
-    expect = {1, 2};
-    ASSERT_EQ(twoSum(nums, target), expect);
+    expected = {1, 2};
+    ASSERT_EQ(twoSum(nums, target), expected);
 
     nums = {3, 3};
     target = 6;
-    expect = {0, 1};
-    ASSERT_EQ(twoSum(nums, target), expect);
+    expected = {0, 1};
+    ASSERT_EQ(twoSum(nums, target), expected);
 
 }

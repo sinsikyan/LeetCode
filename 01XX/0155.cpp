@@ -6,10 +6,7 @@ public:
     stack<int> value_stack;
     stack<int> min_stack;
 
-    MinStack() {
-        value_stack = {};
-        min_stack = {};
-    }
+    MinStack() {}
     
     void push(int val) {
         value_stack.push(val);

@@ -1,23 +1,27 @@
 #include <vector>
 using namespace std;
 
-int findMin(vector<int>& nums, int first, int last) {
-    int mid = (first + last) /2;
-    if (mid==0 or nums[mid-1]> nums[mid]) return nums[mid];
-    if (nums[first]>nums[mid]) return findMin(nums, 0, mid);
-    if (nums[mid]>nums[last-1]) return findMin(nums, mid, last);
-    if (nums[first]>nums[last-1]) return findMin(nums, mid, last);
-    return findMin(nums, first, mid);
-}
-
 int findMin(vector<int>& nums) {
-    return findMin(nums, 0, nums.size());
+    int left = 0, right = nums.size() - 1;
+    while (left < right) {
+        int mid = left + (right - left) / 2;
+        if (nums[mid] > nums[right]) {
+            // Minimum is in the right part
+            left = mid + 1;
+        } else {
+            // Minimum is in the left part including mid
+            right = mid;
+        }
+    }
+    return nums[left];
 }
 
 #include "assert.hpp"
 
 int main() {
-    vector<int> nums = {3,4,5,1,2};
+    vector<int> nums;
+    
+    nums= {3,4,5,1,2};
     ASSERT_EQ(findMin(nums), 1);
 
     nums = {4,5,6,7,0,1,2};

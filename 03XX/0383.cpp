@@ -18,23 +18,7 @@ bool canConstruct(string ransomNote, string magazine) {
 #include "assert.hpp"
 
 int main() {
-    {
-        string ransomNote = "a";
-        string magazine = "b";
-        bool expected = false;
-        ASSERT_EQ(canConstruct(ransomNote, magazine), expected);
-    }
-    {
-        string ransomNote = "aa";
-        string magazine = "ab";
-        bool expected = false;
-        ASSERT_EQ(canConstruct(ransomNote, magazine), expected);
-    }
-    {
-        string ransomNote = "aa";
-        string magazine = "aab";
-        bool expected = true;
-        ASSERT_EQ(canConstruct(ransomNote, magazine), expected);
-    }
-    return 0;
+    ASSERT_FALSE(canConstruct("a", "b"));
+    ASSERT_FALSE(canConstruct("aa", "ab"));
+    ASSERT_TRUE(canConstruct("aa", "aab"));
 }

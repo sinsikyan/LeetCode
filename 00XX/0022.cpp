@@ -12,13 +12,13 @@ void algo(
         return;
     }
 
-    if(c>0){
+    if(c > 0){
         current.push_back(')');
         algo(current , n , c-1, result) ; 
         current.pop_back();
     }
 
-    if(n >0){
+    if(n > 0){
         current.push_back('(');
         algo(current , n-1, c+1, result) ; 
         current.pop_back();
@@ -35,23 +35,15 @@ vector<string> generateParenthesis(int n) {
 #include "assert.hpp"
 
 int main() {
-    {
-        int n = 3;
-        vector<string> expected = {
-            "()()()",
-            "()(())",
-            "(())()",
-            "(()())",
-            "((()))"
-        };
-        ASSERT_EQ(generateParenthesis(n), expected);
-    }
-    {
-        int n = 1;
-        vector<string> expected = {
-            "()"
-        };
-        ASSERT_EQ(generateParenthesis(n), expected);
-    }
-    return 0;
+    vector<string> expected;
+
+    expected = {
+        "()()()", "()(())", "(())()", "(()())", "((()))"
+    };
+    ASSERT_EQ(generateParenthesis(3), expected);
+
+    expected = {
+        "()"
+    };
+    ASSERT_EQ(generateParenthesis(1), expected);
 }

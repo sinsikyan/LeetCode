@@ -1,5 +1,6 @@
 #include <unordered_map>
 #include "nodes.hpp"
+#define Node ListNode
 using namespace std;
 
 Node* copyRandomList(Node* head) {
@@ -35,10 +36,5 @@ int main() {
 
     Node* copiedList = copyRandomList(node1);
 
-    ASSERT_EQ(copiedList->val, 1);
-    ASSERT_EQ(copiedList->next->val, 2);
-    ASSERT_EQ(copiedList->random->val, 2);
-    ASSERT_EQ(copiedList->next->random->val, 2);
-
-    // Clean up memory (not shown)
+	ASSERT_CLONE(node1, copiedList);
 }

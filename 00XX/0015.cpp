@@ -30,25 +30,25 @@ vector<vector<int>> threeSum(vector<int>& nums) {
 
 int main() {
 	vector<int> nums;
-	vector<vector<int>> expect;
+	vector<vector<int>> expected;
 
     nums = {-1, 0, 1, 2, -1, -4};
-	expect = {{{-1, -1, 2}, {-1, 0, 1}}};
-    ASSERT_EQ(threeSum(nums), expect);
+	expected = {{{-1, -1, 2}, {-1, 0, 1}}};
+    ASSERT_EQ(threeSum(nums), expected);
 
     nums = {};
-	expect = {};
-    ASSERT_EQ(threeSum(nums), expect);
+	expected = {};
+    ASSERT_EQ(threeSum(nums), expected);
 
     nums = {0};
-	expect = {};
-    ASSERT_EQ(threeSum(nums), expect);
+	expected = {};
+    ASSERT_EQ(threeSum(nums), expected);
 
     nums = {0, 0, 0, 0};
-	expect = {{0, 0, 0}};
-    ASSERT_EQ(threeSum(nums), expect);
+	expected = {{0, 0, 0}};
+    ASSERT_EQ(threeSum(nums), expected);
 
     nums = {-2,0,1,1,2};
-	expect = {{-2,0,2}, {-2,1,1}};
-    ASSERT_EQ(threeSum(nums), expect);
+	expected = {{-2,0,2}, {-2,1,1}};
+    ASSERT_EQ(threeSum(nums), expected);
 }

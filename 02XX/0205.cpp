@@ -22,20 +22,7 @@ bool isIsomorphic(string s, string t) {
 #include "assert.hpp"
 
 int main() {
-    {
-        string s = "egg";
-        string t = "add";
-        ASSERT_TRUE(isIsomorphic(s, t));
-    }
-    {
-        string s = "foo";
-        string t = "bar";
-        ASSERT_FALSE(isIsomorphic(s, t));
-    }
-    {
-        string s = "paper";
-        string t = "title";
-        ASSERT_TRUE(isIsomorphic(s, t));
-    }
-    return 0;
+    ASSERT_TRUE(isIsomorphic("egg", "add"));
+    ASSERT_FALSE(isIsomorphic("foo", "bar"));
+    ASSERT_TRUE(isIsomorphic("paper", "title"));
 }

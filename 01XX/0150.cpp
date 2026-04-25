@@ -40,17 +40,17 @@ int evalRPN(vector<string>& tokens) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<string> tokens = {"2", "1", "+", "3", "*"};  // ((2 + 1) * 3) = 9
-        ASSERT_EQ(evalRPN(tokens), 9);
-    }
-    {
-        vector<string> tokens = {"4", "13", "5", "/", "+"};  // (4 + (13 / 5)) = 6
-        ASSERT_EQ(evalRPN(tokens), 6);
-    }
-    {
-        vector<string> tokens = {"10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"};  // ((10 * (6 / ((9 + 3) * -11))) + 17) + 5 = 22
-        ASSERT_EQ(evalRPN(tokens), 22);
-    }
-    return 0;
+	vector<string> tokens;
+
+	// ((2 + 1) * 3) = 9
+	tokens = {"2", "1", "+", "3", "*"};  
+	ASSERT_EQ(evalRPN(tokens), 9);
+
+	// (4 + (13 / 5)) = 6
+	tokens = {"4", "13", "5", "/", "+"};  
+	ASSERT_EQ(evalRPN(tokens), 6);
+    
+	// ((10 * (6 / ((9 + 3) * -11))) + 17) + 5 = 22
+	tokens = {"10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"};  
+	ASSERT_EQ(evalRPN(tokens), 22);
 }

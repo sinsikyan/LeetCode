@@ -21,17 +21,14 @@ int findMinArrowShots(vector<vector<int>>& points) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<vector<int>> points = { {10,16},{2,8},{1,6},{7,12} };
-        ASSERT_EQ(findMinArrowShots(points), 2);
-    }
-    {
-        vector<vector<int>> points = { {1,2},{3,4},{5,6},{7,8} };
-        ASSERT_EQ(findMinArrowShots(points), 4);
-    }
-    {
-        vector<vector<int>> points = { {1,2},{2,3},{3,4},{4,5} };
-        ASSERT_EQ(findMinArrowShots(points), 2);
-    }
-    return 0;
+    vector<vector<int>> points;
+
+    points = { {10,16},{2,8},{1,6},{7,12} };
+    ASSERT_EQ(findMinArrowShots(points), 2);
+
+    points = { {1,2},{3,4},{5,6},{7,8} };
+    ASSERT_EQ(findMinArrowShots(points), 4);
+
+    points = { {1,2},{2,3},{3,4},{4,5} };
+    ASSERT_EQ(findMinArrowShots(points), 2);
 }

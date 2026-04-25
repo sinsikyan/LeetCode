@@ -21,17 +21,18 @@ int findContentChildren(vector<int>& g, vector<int>& s) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> g = {1,2,3}, s = {1,1};
-        ASSERT_EQ(findContentChildren(g, s), 1);
-    }
-    {
-        vector<int> g = {1,2}, s = {1,2,3};
-        ASSERT_EQ(findContentChildren(g, s), 2);
-    }
-    {
-        vector<int> g = {10,9,8,7}, s = {5,6,7,8};
-        ASSERT_EQ(findContentChildren(g, s), 2);
-    }
-    return 0;
+    vector<int> g, s;
+
+    g = {1,2,3};
+    s = {1,1};
+    ASSERT_EQ(findContentChildren(g, s), 1);
+
+    g = {1,2};
+    s = {1,2,3};
+    ASSERT_EQ(findContentChildren(g, s), 2);
+
+
+    g = {10,9,8,7};
+    s = {5,6,7,8};
+    ASSERT_EQ(findContentChildren(g, s), 2);
 }

@@ -32,25 +32,20 @@ int largestRectangleArea(vector<int>& heights) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> heights = {2,1,5,6,2,3};
-        ASSERT_EQ(largestRectangleArea(heights), 10);
-    }
-    {
-        vector<int> heights = {2,4};
-        ASSERT_EQ(largestRectangleArea(heights), 4);
-    }
-    {
-        vector<int> heights = {1,1};
-        ASSERT_EQ(largestRectangleArea(heights), 2);
-    }
-    {
-        vector<int> heights = {4,2,0,3,2,5};
-        ASSERT_EQ(largestRectangleArea(heights), 6);
-    }
-    {
-        vector<int> heights = {1,2,3,4,5};
-        ASSERT_EQ(largestRectangleArea(heights), 9);
-    }
-    return 0;
+    vector<int> heights;
+
+    heights = {2,1,5,6,2,3};
+    ASSERT_EQ(largestRectangleArea(heights), 10);
+
+    heights = {2,4};
+    ASSERT_EQ(largestRectangleArea(heights), 4);
+
+    heights = {1,1};
+    ASSERT_EQ(largestRectangleArea(heights), 2);
+
+    heights = {4,2,0,3,2,5};
+    ASSERT_EQ(largestRectangleArea(heights), 6);
+
+    heights = {1,2,3,4,5};
+    ASSERT_EQ(largestRectangleArea(heights), 9);
 }

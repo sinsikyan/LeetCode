@@ -10,35 +10,17 @@ TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
 #include "assert.hpp"
 
 int main() {
-    {
-        TreeNode* root = new TreeNode(3);
-        root->left = new TreeNode(5);
-        root->right = new TreeNode(1);
-        root->left->left = new TreeNode(6);
-        root->left->right = new TreeNode(2);
-        root->right->left = new TreeNode(0);
-        root->right->right = new TreeNode(8);
-        root->left->right->left = new TreeNode(7);
-        root->left->right->right = new TreeNode(4);
-        TreeNode* p = root->left;       // Node with value 5
-        TreeNode* q = root->right;      // Node with value 1
-        TreeNode* lca = lowestCommonAncestor(root, p, q);
-        ASSERT_EQ(lca->val, 3);
-    }
-    {
-        TreeNode* root = new TreeNode(3);
-        root->left = new TreeNode(5);
-        root->right = new TreeNode(1);
-        root->left->left = new TreeNode(6);
-        root->left->right = new TreeNode(2);
-        root->right->left = new TreeNode(0);
-        root->right->right = new TreeNode(8);
-        root->left->right->left = new TreeNode(7);
-        root->left->right->right = new TreeNode(4);
-        TreeNode* p = root->left;               // Node with value 5
-        TreeNode* q = root->left->right->right; // Node with value 4
-        TreeNode* lca = lowestCommonAncestor(root, p, q);
-        ASSERT_EQ(lca->val, 5);
-    }
-    return 0;
+    TreeNode *root, *p, *q, *lca;
+
+    root = TreeNode::fromStr("3,5,1,6,2,0,8,null,null,7,4");
+    p = root->left;   // Node with value 5
+    q = root->right;  // Node with value 1
+    lca = lowestCommonAncestor(root, p, q);
+    ASSERT_EQ(lca->val, 3);
+
+    root = TreeNode::fromStr("3,5,1,6,2,0,8,null,null,7,4");
+    p = root->left;               // Node with value 5
+    q = root->left->right->right; // Node with value 4
+    lca = lowestCommonAncestor(root, p, q);
+    ASSERT_EQ(lca->val, 5);
 }

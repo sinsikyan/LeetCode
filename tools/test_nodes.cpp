@@ -1,35 +1,62 @@
-#include "nodes.hpp"
-#include "assert.hpp"
 #include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+#include "assert.hpp"
+#include "nodes.hpp"
+
 using namespace std;
 
-int main() {
-    {
-        cout << "\nTesting Original" << endl;
-        ListNode* list1 = new ListNode(1, new ListNode(2, new ListNode(3)));
-        ListNode* list2 = new ListNode(1, new ListNode(2, new ListNode(3)));
-        ASSERT_CLONE(list1, list2);
-        ListNode* list3 = new ListNode(1, new ListNode(2, new ListNode(4)));
-        ASSERT_CLONE(list1, list3);
-        
-        TreeNode* tree1 = new TreeNode(1, new TreeNode(2), new TreeNode(3));
-        TreeNode* tree2 = new TreeNode(1, new TreeNode(2), new TreeNode(3));
-        ASSERT_CLONE(tree1, tree2);
-        TreeNode* tree3 = new TreeNode(1, new TreeNode(2), new TreeNode(4));
-        ASSERT_CLONE(tree1, tree3);
-    }
-    {
-        cout << "\nTesting Nodes" << endl;
-        Node* list1 = new Node(1, new Node(2, new Node(3)));
-        Node* list2 = new Node(1, new Node(2, new Node(3)));
-        ASSERT_CLONE(list1, list2);
-        Node* list3 = new Node(1, new Node(2, new Node(4)));
-        ASSERT_CLONE(list1, list3);
+void test_fromVec() {
+    vector<int> values{1, 2, 3};
+    ListNode* list = ListNode::fromVec(values);
+    ListNode* expected = new ListNode(1, new ListNode(2, new ListNode(3)));
+    ASSERT_CLONE(list, expected);
+}
 
-        Node* tree1 = new Node(1, new Node(2), new Node(3));
-        Node* tree2 = new Node(1, new Node(2), new Node(3));
-        ASSERT_CLONE(tree1, tree2);
-        Node* tree3 = new Node(1, new Node(2), new Node(4));
-        ASSERT_CLONE(tree1, tree3);
-    }
+void test_listnode_equality() {
+    ListNode* a = ListNode::fromVec({1, 2, 3});
+    ListNode* b = ListNode::fromVec({1, 2, 3});
+    ListNode* c = ListNode::fromVec({1, 2, 4});
+
+    ASSERT_TRUE(*a == *b);
+    ASSERT_FALSE(*a == *c);
+}
+
+void test_listnode_random_clone() {
+    ListNode* a = new ListNode(1);
+    ListNode* b = new ListNode(2);
+    ListNode* c = new ListNode(3);
+    a->next = b;
+    b->next = c;
+    a->random = c;
+    b->random = a;
+    c->random = b;
+
+    ListNode* x = new ListNode(1);
+    ListNode* y = new ListNode(2);
+    ListNode* z = new ListNode(3);
+    x->next = y;
+    y->next = z;
+    x->random = z;
+    y->random = x;
+    z->random = y;
+
+    ASSERT_CLONE(a, x);
+}
+
+void test_listnode_stream() {
+    ListNode* list = ListNode::fromVec({4, 5});
+    ostringstream oss;
+    oss << list;
+    ASSERT_EQ(oss.str(), string("[4 -> 5]"));
+}
+
+int main() {
+    test_fromVec();
+    test_listnode_equality();
+    test_listnode_random_clone();
+    test_listnode_stream();
+    return 0;
 }

@@ -38,5 +38,4 @@ int main() {
     ASSERT_EQ(reverseWords("a good   example"), "example good a");
     ASSERT_EQ(reverseWords("  Bob    Loves  Alice   "), "Alice Loves Bob");
     ASSERT_EQ(reverseWords("Alice does not even like bob"), "bob like even not does Alice");
-    return 0;
 }

@@ -2,40 +2,35 @@
 using namespace std;
 
 int trap(vector<int>& height) {
-	int total=0, n=height.size();
-	int vol=0, ptr=height[0];
-	for(int i=1;i<n;i++){
-		if(height[i]>=ptr){
-			ptr=height[i];
-			total+=vol;
-			vol=0;
-		}else{
-			vol+=ptr-height[i];
-		}
-	}
-	vol=0, ptr=height[n-1];
-	for(int i=n-2;i>-1;i--){
-		if(height[i]>ptr){
-			ptr=height[i];
-			total+=vol;
-			vol=0;
-		}else{
-			vol+=ptr-height[i];
-		}
-	}
-	return total;
+    int left = 0, right = height.size() - 1;
+    int left_max = 0, right_max = 0;
+    int total = 0;
+    while (left < right) {
+        if (height[left] < height[right]) {
+            if (height[left] >= left_max)
+                left_max = height[left];
+            else
+                total += left_max - height[left];
+            left++;
+        } else {
+            if (height[right] >= right_max)
+                right_max = height[right];
+            else
+                total += right_max - height[right];
+            right--;
+        }
+    }
+    return total;
 }
 
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> height = {0,1,0,2,1,0,1,3,2,1,2,1};
-        ASSERT_EQ(trap(height), 6);
-    }
-    {
-        vector<int> height = {4,2,0,3,2,5};
-        ASSERT_EQ(trap(height), 9);
-    }
-    return 0;
+	vector<int> height;
+
+	height = {0,1,0,2,1,0,1,3,2,1,2,1};
+	ASSERT_EQ(trap(height), 6);
+
+	height = {4,2,0,3,2,5};
+	ASSERT_EQ(trap(height), 9);
 }

@@ -46,33 +46,31 @@ void gameOfLife(vector<vector<int>>& board) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<vector<int>> board = {
-            {0,1,0},
-            {0,0,1},
-            {1,1,1},
-            {0,0,0}
-        };
-        vector<vector<int>> expected = {
-            {0,0,0},
-            {1,0,1},
-            {0,1,1},
-            {0,1,0}
-        };
-        gameOfLife(board);
-        ASSERT_EQ(board, expected);
-    }
-    {
-        vector<vector<int>> board = {
-            {1,1},
-            {1,0}
-        };
-        vector<vector<int>> expected = {
-            {1,1},
-            {1,1}
-        };
-        gameOfLife(board);
-        ASSERT_EQ(board, expected);
-    }
-    return 0;
+	vector<vector<int>> board, expected;
+    
+	board = {
+		{0,1,0},
+		{0,0,1},
+		{1,1,1},
+		{0,0,0}
+	};
+	expected = {
+		{0,0,0},
+		{1,0,1},
+		{0,1,1},
+		{0,1,0}
+	};
+	gameOfLife(board);
+	ASSERT_EQ(board, expected);
+    
+	board = {
+		{1,1},
+		{1,0}
+	};
+	expected = {
+		{1,1},
+		{1,1}
+	};
+	gameOfLife(board);
+	ASSERT_EQ(board, expected);
 }

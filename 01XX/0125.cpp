@@ -2,27 +2,24 @@
 #include <string>
 using namespace std;
 
-bool isPalindrome(string s) {
-	string word;
-	for(char ch : s){
-		if(isalnum(ch)){
-			word += tolower(ch);
-		}
-	}
+bool isPalindrome(const string& s) {
+    int left = 0;
+    int right = s.size() - 1;
 
-	int left = 0;
-	int right = word.length() - 1;
-	while(left < right){
-		if(word[left] == word[right]){
-			left++;
-			right--;
-			continue;
-		}
-		else{
-			return false;
-		}
-	}
-	return true;
+    while (left < right) {
+        if (!isalnum(s[left])) {
+            left++;
+        } else if (!isalnum(s[right])) {
+            right--;
+        } else {
+            if (tolower(s[left]) != tolower(s[right])) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+    }
+    return true;
 }
 
 #include "assert.hpp"

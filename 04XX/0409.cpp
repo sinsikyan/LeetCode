@@ -4,35 +4,25 @@ using namespace std;
 
 int longestPalindrome(string s) {
     unordered_map<char, int> counts;
-    for(char c: s){
-        counts[c]++;
+    for (char c : s) counts[c]++;
+
+    int result = 0;
+    bool hasOdd = false;
+
+    for (auto& [ch, cnt] : counts) {
+        result += (cnt / 2) * 2; // use the even part
+        if (cnt % 2 == 1) hasOdd = true;
     }
-    int totalEven =0, utilOdd =0;
-    bool existOdd =false;
-    for (const auto& pair : counts){
-        if (pair.second%2 == 0) totalEven+=pair.second;
-        else {
-            existOdd =true;
-            utilOdd += pair.second-1;
-        }
-    }
-    return totalEven + utilOdd + (existOdd);
+
+    if (hasOdd) result += 1; // one odd can sit in the center
+    return result;
 }
+
 
 #include "assert.hpp"
 
 int main() {
-    {
-        string s = "abccccdd";
-        ASSERT_EQ(longestPalindrome(s), 7);
-    }
-    {
-        string s = "a";
-        ASSERT_EQ(longestPalindrome(s), 1);
-    }
-    {
-        string s = "bb";
-        ASSERT_EQ(longestPalindrome(s), 2);
-    }
-    return 0;
+    ASSERT_EQ(longestPalindrome("abccccdd"), 7);
+    ASSERT_EQ(longestPalindrome("a"), 1);
+    ASSERT_EQ(longestPalindrome("bb"), 2);
 }

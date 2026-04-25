@@ -23,32 +23,18 @@ vector<vector<string>> groupAnagrams(vector<string>& strs) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<string> input = {"eat", "tea", "tan", "ate", "nat", "bat"};
-        vector<vector<string>> expected = {{"eat", "tea", "ate"}, {"tan", "nat"}, {"bat"}};
-        vector<vector<string>> output = groupAnagrams(input);
-        ASSERT_EQ(output.size(), expected.size());
-        for (auto& group : expected) {
-            sort(group.begin(), group.end());
-        }
-        for (auto& group : output) {
-            sort(group.begin(), group.end());
-        }
-        sort(expected.begin(), expected.end());
-        sort(output.begin(), output.end());
-        ASSERT_EQ(output, expected);
-    }
-    {
-        vector<string> input = {""};
-        vector<vector<string>> expected = {{""}};
-        vector<vector<string>> output = groupAnagrams(input);
-        ASSERT_EQ(output, expected);
-    }
-    {
-        vector<string> input = {"a"};
-        vector<vector<string>> expected = {{"a"}};
-        vector<vector<string>> output = groupAnagrams(input);
-        ASSERT_EQ(output, expected);
-    }
-    return 0;
+    vector<string> input;
+    vector<vector<string>> expected;
+
+    input = {"eat", "tea", "tan", "ate", "nat", "bat"};
+    expected = {{"bat"}, {"tan", "nat"}, {"eat", "tea", "ate"}};
+    ASSERT_EQ(groupAnagrams(input), expected);
+
+    input = {""};
+    expected = {{""}};
+    ASSERT_EQ(groupAnagrams(input), expected);
+
+    input = {"a"};
+    expected = {{"a"}};
+    ASSERT_EQ(groupAnagrams(input), expected);
 }

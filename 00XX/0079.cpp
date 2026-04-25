@@ -34,32 +34,26 @@ bool exist(vector<vector<char>>& board, string word) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<vector<char>> board = {
-            {'A','B','C','E'},
-            {'S','F','C','S'},
-            {'A','D','E','E'}
-        };
-        string word = "ABCCED";
-        ASSERT_TRUE(exist(board, word));
-    }
-    {
-        vector<vector<char>> board = {
-            {'A','B','C','E'},
-            {'S','F','C','S'},
-            {'A','D','E','E'}
-        };
-        string word = "SEE";
-        ASSERT_TRUE(exist(board, word));
-    }
-    {
-        vector<vector<char>> board = {
-            {'A','B','C','E'},
-            {'S','F','C','S'},
-            {'A','D','E','E'}
-        };
-        string word = "ABCB";
-        ASSERT_FALSE(exist(board, word));
-    }
-    return 0;
+    vector<vector<char>> board;
+
+    board = {
+        {'A','B','C','E'},
+        {'S','F','C','S'},
+        {'A','D','E','E'}
+    };
+    ASSERT_TRUE(exist(board, "ABCCED"));
+
+    board = {
+        {'A','B','C','E'},
+        {'S','F','C','S'},
+        {'A','D','E','E'}
+    };
+    ASSERT_TRUE(exist(board, "SEE"));
+
+    board = {
+        {'A','B','C','E'},
+        {'S','F','C','S'},
+        {'A','D','E','E'}
+    };
+    ASSERT_FALSE(exist(board, "ABCB"));
 }

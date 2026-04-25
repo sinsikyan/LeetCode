@@ -13,17 +13,14 @@ int maxSubArray(vector<int>& nums) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> nums = {-2,1,-3,4,-1,2,1,-5,4};
-        ASSERT_EQ(maxSubArray(nums), 6);
-    }
-    {
-        vector<int> nums = {1};
-        ASSERT_EQ(maxSubArray(nums), 1);
-    }
-    {
-        vector<int> nums = {5,4,-1,7,8};
-        ASSERT_EQ(maxSubArray(nums), 23);
-    }
-    return 0;
+    vector<int> nums;
+
+    nums = {-2,1,-3,4,-1,2,1,-5,4};
+    ASSERT_EQ(maxSubArray(nums), 6);
+
+    nums = {1};
+    ASSERT_EQ(maxSubArray(nums), 1);
+
+    nums = {5,4,-1,7,8};
+    ASSERT_EQ(maxSubArray(nums), 23);
 }

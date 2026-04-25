@@ -23,7 +23,6 @@ bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
         que.pop();
     }
 
-    bool hascycle =false;
 	for (int i=0; i<degree.size(); i++) {
 		if (degree[i]) return false;
 	}
@@ -34,15 +33,11 @@ bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
 #include "assert.hpp"
 
 int main() {
-    {
-        int numCourses = 2;
-        vector<vector<int>> prerequisites = {{1,0}};
-        ASSERT_TRUE(canFinish(numCourses, prerequisites));
-    }
-    {
-        int numCourses = 2;
-        vector<vector<int>> prerequisites = {{1,0},{0,1}};
-        ASSERT_FALSE(canFinish(numCourses, prerequisites));
-    }
-    return 0;
+    vector<vector<int>> prerequisites;
+
+    prerequisites = {{1,0}};
+    ASSERT_TRUE(canFinish(2, prerequisites));
+
+    prerequisites = {{1,0},{0,1}};
+    ASSERT_FALSE(canFinish(2, prerequisites));
 }

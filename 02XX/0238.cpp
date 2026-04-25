@@ -8,7 +8,7 @@ vector<int> productExceptSelf(vector<int>& nums) {
 		ans[i] = left;
 		left *= nums[i];
 	}
-	for (int i = n - 1, right = 1; ~i; --i) {
+	for (int i = n - 1, right = 1; i >= 0; --i) {
 		ans[i] *= right;
 		right *= nums[i];
 	}
@@ -18,15 +18,13 @@ vector<int> productExceptSelf(vector<int>& nums) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> nums = {1, 2, 3, 4};
-        vector<int> expected = {24, 12, 8, 6};
-        ASSERT_EQ(productExceptSelf(nums), expected);
-    }
-    {
-        vector<int> nums = {-1, 1, 0, -3, 3};
-        vector<int> expected = {0, 0, 9, 0, 0};
-        ASSERT_EQ(productExceptSelf(nums), expected);
-    }
-    return 0;
+    vector<int> nums, expected;
+    
+    nums = {1, 2, 3, 4};
+    expected = {24, 12, 8, 6};
+    ASSERT_EQ(productExceptSelf(nums), expected);
+    
+    nums = {-1, 1, 0, -3, 3};
+    expected = {0, 0, 9, 0, 0};
+    ASSERT_EQ(productExceptSelf(nums), expected);
 }

@@ -62,48 +62,17 @@ ListNode* sortList(ListNode* head) {
 #include "assert.hpp"
 
 int main() {
-    {
-        ListNode* head = new ListNode(4,
-            new ListNode(2,
-                new ListNode(1,
-                    new ListNode(3)
-                )
-            )
-        );
-        ListNode* expected = new ListNode(1,
-            new ListNode(2,
-                new ListNode(3,
-                    new ListNode(4)
-                )
-            )
-        );
-        ASSERT_CLONE(sortList(head), expected);
-    }
-    {
-        ListNode* head = nullptr;
-        ListNode* expected = nullptr;
-        ASSERT_CLONE(sortList(head), expected);
-    }
-    {
-        ListNode* head = new ListNode(-1,
-            new ListNode(5,
-                new ListNode(3,
-                    new ListNode(4,
-                        new ListNode(0)
-                    )
-                )
-            )
-        );
-        ListNode* expected = new ListNode(-1,
-            new ListNode(0,
-                new ListNode(3,
-                    new ListNode(4,
-                        new ListNode(5)
-                    )
-                )
-            )
-        );
-        ASSERT_CLONE(sortList(head), expected);
-    }
-    return 0;
+    ListNode *head, *expected;
+
+    head = ListNode::fromVec({4, 2, 1, 3});
+    expected = ListNode::fromVec({1, 2, 3, 4});
+    ASSERT_CLONE(sortList(head), expected);
+
+    head = nullptr;
+    expected = nullptr;
+    ASSERT_CLONE(sortList(head), expected);
+
+    head = ListNode::fromVec({-1, 5, 3, 4, 0});
+    expected = ListNode::fromVec({-1, 0, 3, 4, 5});
+    ASSERT_CLONE(sortList(head), expected);
 }

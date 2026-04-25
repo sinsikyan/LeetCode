@@ -23,25 +23,13 @@ ListNode* partition(ListNode* head, int x) {
 #include "assert.hpp"
 
 int main() {
-    {
-        ListNode* head = new ListNode(1, new ListNode(4, new ListNode(3, new ListNode(2, new ListNode(5, new ListNode(2))))));
-        int x = 3;
-        ListNode* result = partition(head, x);
-        ASSERT_EQ(result->val, 1);
-        ASSERT_EQ(result->next->val, 2);
-        ASSERT_EQ(result->next->next->val, 2);
-        ASSERT_EQ(result->next->next->next->val, 4);
-        ASSERT_EQ(result->next->next->next->next->val, 3);
-        ASSERT_EQ(result->next->next->next->next->next->val, 5);
-        ASSERT_EQ(result->next->next->next->next->next->next, nullptr);
-    }
-    {
-        ListNode* head = new ListNode(2, new ListNode(1));
-        int x = 2;
-        ListNode* result = partition(head, x);
-        ASSERT_EQ(result->val, 1);
-        ASSERT_EQ(result->next->val, 2);
-        ASSERT_EQ(result->next->next, nullptr);
-    }
-    return 0;
+    ListNode *head, *expected;
+
+    head = ListNode::fromVec({1, 4, 3, 2, 5, 2});
+    expected = ListNode::fromVec({1, 2, 2, 4, 3, 5});
+    ASSERT_CLONE(partition(head, 3), expected);
+
+    head = ListNode::fromVec({2, 1});
+    expected = ListNode::fromVec({1, 2});
+    ASSERT_CLONE(partition(head, 2), expected);
 }

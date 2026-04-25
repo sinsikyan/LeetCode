@@ -19,20 +19,12 @@ bool containsNearbyDuplicate(vector<int>& nums, int k) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> nums = {1, 2, 3, 1};
-        int k = 3;
-        ASSERT_TRUE(containsNearbyDuplicate(nums, k));
-    }
-    {
-        vector<int> nums = {1, 0, 1, 1};
-        int k = 1;
-        ASSERT_TRUE(containsNearbyDuplicate(nums, k));
-    }
-    {
-        vector<int> nums = {1, 2, 3, 1, 2, 3};
-        int k = 2;
-        ASSERT_FALSE(containsNearbyDuplicate(nums, k));
-    }
-    return 0;
+    vector<int> nums = {1, 2, 3, 1};
+    ASSERT_TRUE(containsNearbyDuplicate(nums, 3));
+    
+    nums = {1, 0, 1, 1};
+    ASSERT_TRUE(containsNearbyDuplicate(nums, 1));
+
+    nums = {1, 2, 3, 1, 2, 3};
+    ASSERT_FALSE(containsNearbyDuplicate(nums, 2));
 }

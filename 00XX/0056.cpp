@@ -19,15 +19,13 @@ vector<vector<int>> merge(vector<vector<int>>& intervals) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<vector<int>> intervals = {{1,3},{2,6},{8,10},{15,18}};
-        vector<vector<int>> expected = {{1,6},{8,10},{15,18}};
-        ASSERT_EQ(merge(intervals), expected);
-    }
-    {
-        vector<vector<int>> intervals = {{1,4},{4,5}};
-        vector<vector<int>> expected = {{1,5}};
-        ASSERT_EQ(merge(intervals), expected);
-    }
-    return 0;
+    vector<vector<int>> intervals, expected;
+
+    intervals = {{1,3},{2,6},{8,10},{15,18}};
+    expected = {{1,6},{8,10},{15,18}};
+    ASSERT_EQ(merge(intervals), expected);
+
+    intervals = {{1,4},{4,5}};
+    expected = {{1,5}};
+    ASSERT_EQ(merge(intervals), expected);
 }

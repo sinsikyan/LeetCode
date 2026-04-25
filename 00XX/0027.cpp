@@ -14,49 +14,29 @@ int removeElement(vector<int>& nums, int val) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> nums = {3, 2, 2, 3};
-        int val = 3;
-        int expected_k = 2;
-        vector<int> expected_nums = {2, 2};
+    vector<int> nums, expected;
 
-        int k = removeElement(nums, val);
-        ASSERT_EQ(k, expected_k);
-        nums.resize(k);
-        ASSERT_EQ(nums, expected_nums);
-    }
-    {
-        vector<int> nums = {0,1,2,2,3,0,4,2};
-        int val = 2;
-        int expected_k = 5;
-        vector<int> expected_nums = {0,1,3,0,4};
+    nums = {3, 2, 2, 3};
+    expected = {2, 2};
+    ASSERT_EQ(removeElement(nums, 3), 2);
+    nums.resize(2);
+    ASSERT_EQ(nums, expected);
 
-        int k = removeElement(nums, val);
-        ASSERT_EQ(k, expected_k);
-        nums.resize(k);
-        ASSERT_EQ(nums, expected_nums);
-    }
-    {
-        vector<int> nums = {};
-        int val = 1;
-        int expected_k = 0;
-        vector<int> expected_nums = {};
+    nums = {0,1,2,2,3,0,4,2};
+    expected = {0,1,3,0,4};
+    ASSERT_EQ(removeElement(nums, 2), 5);
+    nums.resize(5);
+    ASSERT_EQ(nums, expected);
 
-        int k = removeElement(nums, val);
-        ASSERT_EQ(k, expected_k);
-        nums.resize(k);
-        ASSERT_EQ(nums, expected_nums);
-    }
-    {
-        vector<int> nums = {1,1,1,1};
-        int val = 1;
-        int expected_k = 0;
-        vector<int> expected_nums = {};
+    nums = {};
+    expected = {};
+    ASSERT_EQ(removeElement(nums, 1), 0);
+    nums.resize(0);
+    ASSERT_EQ(nums, expected);
 
-        int k = removeElement(nums, val);
-        ASSERT_EQ(k, expected_k);
-        nums.resize(k);
-        ASSERT_EQ(nums, expected_nums);
-    }
-    return 0;
+    nums = {1, 1, 1, 1};
+    expected = {};
+    ASSERT_EQ(removeElement(nums, 1), 0);
+    nums.resize(0);
+    ASSERT_EQ(nums, expected);
 }

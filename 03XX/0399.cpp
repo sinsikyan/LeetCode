@@ -42,25 +42,18 @@ vector<double> calcEquation(vector<vector<string>>& equations,
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<vector<string>> equations = {{"a","b"},{"b","c"}};
-        vector<double> values = {2.0,3.0};
-        vector<vector<string>> queries = {{"a","c"},{"b","a"},{"a","e"},
-            {"a","a"},{"x","x"}};
-        vector<double> expected = {6.0,0.5,-1.0,1.0,-1.0};
-        vector<double> result = calcEquation(equations, values, queries);
-        ASSERT_TRUE(result == expected);
-    }
-    {
-        vector<vector<string>> equations = {{"x1","x2"},{"x2","x3"},
-            {"x3","x4"},{"x4","x5"}};
-        vector<double> values = {3.0,4.0,5.0,6.0};
-        vector<vector<string>> queries = {{"x1","x5"},{"x5","x2"},
-            {"x2","x4"},{"x2","x2"},{"x2","x9"},{"x9","x9"}};
-        vector<double> expected = {360.0,0.008333333333333333,
-            20.0,1.0,-1.0,-1.0};
-        vector<double> result = calcEquation(equations, values, queries);
-        ASSERT_TRUE(result == expected);
-    }
-    return 0;
+    vector<vector<string>> equations, queries;
+    vector<double> values, expected;
+
+    equations = {{"a","b"} ,{"b","c"}};
+    values = {2.0 ,3.0};
+    queries = {{"a","c"} ,{"b","a"} ,{"a","e"} ,{"a","a"} ,{"x","x"}};
+    expected = {6.0 ,0.5 ,-1.0 ,1.0 ,-1.0};
+    ASSERT_EQ(calcEquation(equations, values, queries), expected);
+
+    equations = {{"x1","x2"},{"x2","x3"},{"x3","x4"},{"x4","x5"}};
+    values = {3.0,4.0,5.0,6.0};
+    queries = {{"x1","x5"},{"x5","x2"},{"x2","x4"},{"x2","x2"},{"x2","x9"},{"x9","x9"}};
+    expected = {360.0,0.008333333333333333,20.0,1.0,-1.0,-1.0};
+    ASSERT_EQ(calcEquation(equations, values, queries), expected);
 }

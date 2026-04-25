@@ -20,24 +20,4 @@ int countNodes(TreeNode* root) {
     }
 }
 
-#include "assert.hpp"
-
-int main() {
-    TreeNode* root;
-
-    root = new TreeNode(1);
-    root->left = new TreeNode(2);
-    root->right = new TreeNode(3);
-    root->left->left = new TreeNode(4);
-    root->left->right = new TreeNode(5);
-    root->right->left = new TreeNode(6);
-    ASSERT_EQ(countNodes(root), 6);
-
-    root = nullptr;
-    ASSERT_EQ(countNodes(root), 0);
-
-    root = new TreeNode(1);
-    ASSERT_EQ(countNodes(root), 1);
-
-    return 0;
-}
+#include "0222.hpp"

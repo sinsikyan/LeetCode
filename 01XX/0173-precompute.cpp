@@ -22,25 +22,4 @@ public:
     bool hasNext() {return ind < ans.size();}
 };
 
-#include "assert.hpp"
-
-int main() {
-    TreeNode* root = new TreeNode(7);
-    root->left = new TreeNode(3);
-    root->right = new TreeNode(15);
-    root->right->left = new TreeNode(9);
-    root->right->right = new TreeNode(20);
-
-    BSTIterator* obj = new BSTIterator(root);
-    ASSERT_EQ(obj->next(), 3);
-    ASSERT_TRUE(obj->hasNext());
-    ASSERT_EQ(obj->next(), 7);
-    ASSERT_TRUE(obj->hasNext());
-    ASSERT_EQ(obj->next(), 9);
-    ASSERT_TRUE(obj->hasNext());
-    ASSERT_EQ(obj->next(), 15);
-    ASSERT_TRUE(obj->hasNext());
-    ASSERT_EQ(obj->next(), 20);
-    ASSERT_FALSE(obj->hasNext());
-    return 0;
-}
+#include "0173.hpp"

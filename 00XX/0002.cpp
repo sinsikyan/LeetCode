@@ -33,27 +33,27 @@ ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
 #include "assert.hpp"
 
 int main() {
-    ListNode *l1, *l2, *expect;
+    ListNode *l1, *l2, *expected;
 
     l1 = ListNode::fromVec({2, 4, 3});
     l2 = ListNode::fromVec({5, 6, 4});
-    expect = ListNode::fromVec({7, 0, 8});
-    ASSERT_CLONE(addTwoNumbers(l1, l2), expect);
+    expected = ListNode::fromVec({7, 0, 8});
+    ASSERT_CLONE(addTwoNumbers(l1, l2), expected);
 
 	l1 = ListNode::fromVec({2, 4, 3});
     l2 = ListNode::fromVec({5, 6, 4});
-    expect = ListNode::fromVec({7, 0, 8});
-    ASSERT_CLONE(addTwoNumbers(l1, l2), expect);
+    expected = ListNode::fromVec({7, 0, 8});
+    ASSERT_CLONE(addTwoNumbers(l1, l2), expected);
 
     l1 = ListNode::fromVec({0});
     l2 = ListNode::fromVec({0});
-    expect = ListNode::fromVec({0});
-    ASSERT_CLONE(addTwoNumbers(l1, l2), expect);
+    expected = ListNode::fromVec({0});
+    ASSERT_CLONE(addTwoNumbers(l1, l2), expected);
 
     l1 = ListNode::fromVec({9, 9, 9, 9, 9, 9, 9});
     l2 = ListNode::fromVec({9, 9, 9, 9});
-    expect = ListNode::fromVec({8, 9, 9, 9, 0, 0, 0, 1});
-    ASSERT_CLONE(addTwoNumbers(l1, l2), expect);
+    expected = ListNode::fromVec({8, 9, 9, 9, 0, 0, 0, 1});
+    ASSERT_CLONE(addTwoNumbers(l1, l2), expected);
 }
 
 /*

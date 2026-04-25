@@ -35,17 +35,12 @@ int ladderLength(string beginWord, string endWord, vector<string>& wordList) {
 #include "assert.hpp"
 
 int main() {
-    {
-        string beginWord = "hit";
-        string endWord = "cog";
-        vector<string> wordList = {"hot","dot","dog","lot","log","cog"};
-        ASSERT_EQ(ladderLength(beginWord, endWord, wordList), 5);
-    }
-    {
-        string beginWord = "hit";
-        string endWord = "cog";
-        vector<string> wordList = {"hot","dot","dog","lot","log"};
-        ASSERT_EQ(ladderLength(beginWord, endWord, wordList), 0);
-    }
-    return 0;
+	vector<string> wordList;
+
+	wordList = {"hot","dot","dog","lot","log","cog"};
+	ASSERT_EQ(ladderLength("hit", "cog", wordList), 5);
+
+	wordList = {"hot","dot","dog","lot","log"};
+	ASSERT_EQ(ladderLength("hit", "cog", wordList), 0);
+    
 }

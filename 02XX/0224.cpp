@@ -26,17 +26,12 @@ int calculate(string s) {
 #include "assert.hpp"
 
 int main() {
-    {
-        string s = "1 + 1";
-        ASSERT_EQ(calculate(s), 2);
-    }
-    {
-        string s = " 2-1 + 2 ";
-        ASSERT_EQ(calculate(s), 3);
-    }
-    {
-        string s = "(1+(4+5+2)-3)+(6+8)";
-        ASSERT_EQ(calculate(s), 23);
-    }
-    return 0;
+	string s = "1 + 1";
+	ASSERT_EQ(calculate(s), 2);
+    
+	s = " 2-1 + 2 ";
+	ASSERT_EQ(calculate(s), 3);
+    
+	s = "(1+(4+5+2)-3)+(6+8)";
+	ASSERT_EQ(calculate(s), 23);
 }

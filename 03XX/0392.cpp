@@ -20,5 +20,4 @@ bool isSubsequence(string s, string t) {
 int main() {
     ASSERT_TRUE(isSubsequence("abc", "ahbgdc"));
     ASSERT_FALSE(isSubsequence("axc", "ahbgdc"));
-    return 0;
 }

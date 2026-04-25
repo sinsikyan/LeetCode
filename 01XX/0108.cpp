@@ -26,27 +26,14 @@ TreeNode* sortedArrayToBST(vector<int>& nums) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> nums = {-10,-3,0,5,9};
-        TreeNode* expected = new TreeNode(0,
-            new TreeNode(-3,
-                new TreeNode(-10),
-                nullptr
-            ),
-            new TreeNode(9,
-                new TreeNode(5),
-                nullptr
-            )
-        );
-        ASSERT_CLONE(sortedArrayToBST(nums), expected);
-    }
-    {
-        vector<int> nums = {1,3};
-        TreeNode* expected = new TreeNode(3,
-            new TreeNode(1),
-            nullptr
-        );
-        ASSERT_CLONE(sortedArrayToBST(nums), expected);
-    }
-    return 0;
+    vector<int> nums;
+    TreeNode *expected;
+
+    nums = {-10,-3,0,5,9};
+    expected = TreeNode::fromStr("0, -3, 9, -10, null, 5, null");
+    ASSERT_CLONE(sortedArrayToBST(nums), expected);
+
+    nums = {1,3};
+    expected = TreeNode::fromStr("3, 1, null");
+    ASSERT_CLONE(sortedArrayToBST(nums), expected);
 }

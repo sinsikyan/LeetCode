@@ -19,23 +19,14 @@ int maxPathSum(TreeNode* root) {
 #include "assert.hpp"
 
 int main() {
-    {
-        TreeNode* root = new TreeNode(1);
-        root->left = new TreeNode(2);
-        root->right = new TreeNode(3);
-        ASSERT_EQ(maxPathSum(root), 6); // 2 + 1 + 3 = 6
-    }
-    {
-        TreeNode* root = new TreeNode(-10);
-        root->left = new TreeNode(9);
-        root->right = new TreeNode(20);
-        root->right->left = new TreeNode(15);
-        root->right->right = new TreeNode(7);
-        ASSERT_EQ(maxPathSum(root), 42); // 15 + 20 + 7 = 42
-    }
-    {
-        TreeNode* root = new TreeNode(-3);
-        ASSERT_EQ(maxPathSum(root), -3); // Only one node
-    }
-    return 0;
+    TreeNode* root;
+
+    root = TreeNode::fromStr("1, 2, 3");
+    ASSERT_EQ(maxPathSum(root), 6); // 2 + 1 + 3 = 6    
+    
+    root = TreeNode::fromStr("-10, 9, 20, null, null, 15, 7");
+    ASSERT_EQ(maxPathSum(root), 42); // 15 + 20 + 7 = 42
+
+    root = new TreeNode(-3);
+    ASSERT_EQ(maxPathSum(root), -3); // Only one node
 }

@@ -9,30 +9,14 @@ bool hasPathSum(TreeNode* root, int targetSum) {
 #include "assert.hpp"
 
 int main() {
-    {
-        TreeNode* root = new TreeNode(5);
-        root->left = new TreeNode(4);
-        root->right = new TreeNode(8);
-        root->left->left = new TreeNode(11);
-        root->left->left->left = new TreeNode(7);
-        root->left->left->right = new TreeNode(2);
-        root->right->left = new TreeNode(13);
-        root->right->right = new TreeNode(4);
-        root->right->right->right = new TreeNode(1);
-        int targetSum = 22;
-        ASSERT_TRUE(hasPathSum(root, targetSum));
-    }
-    {
-        TreeNode* root = new TreeNode(1);
-        root->left = new TreeNode(2);
-        root->right = new TreeNode(3);
-        int targetSum = 5;
-        ASSERT_FALSE(hasPathSum(root, targetSum));
-    }
-    {
-        TreeNode* root = nullptr;
-        int targetSum = 0;
-        ASSERT_FALSE(hasPathSum(root, targetSum));
-    }
-    return 0;
+    TreeNode *root;
+    
+    root = TreeNode::fromStr("5, 4, 8, 11, null, 13, 4, 7, 2, null, null, null, 1");
+    ASSERT_TRUE(hasPathSum(root, 22));
+
+    root = TreeNode::fromStr("1, 2, 3");
+    ASSERT_FALSE(hasPathSum(root, 5));
+
+    root = nullptr;
+    ASSERT_FALSE(hasPathSum(root, 0));
 }

@@ -26,25 +26,9 @@ int longestValidParentheses(string s) {
 #include "assert.hpp"
 
 int main() {
-    {
-        string s = "(()";
-        ASSERT_EQ(longestValidParentheses(s), 2);
-    }
-    {
-        string s = ")()())";
-        ASSERT_EQ(longestValidParentheses(s), 4);
-    }
-    {
-        string s = "";
-        ASSERT_EQ(longestValidParentheses(s), 0);
-    }
-    {
-        string s = "()(())";
-        ASSERT_EQ(longestValidParentheses(s), 6);
-    }
-    {
-        string s = "())((())";
-        ASSERT_EQ(longestValidParentheses(s), 4);
-    }
-    return 0;
+    ASSERT_EQ(longestValidParentheses("(()"), 2);
+    ASSERT_EQ(longestValidParentheses(")()())"), 4);
+    ASSERT_EQ(longestValidParentheses(""), 0);
+    ASSERT_EQ(longestValidParentheses("()(())"), 6);
+    ASSERT_EQ(longestValidParentheses("())((())"), 4);
 }

@@ -21,13 +21,11 @@ int candy(vector<int>& ratings) {
 #include "assert.hpp"
 
 int main() {
-    {
-        vector<int> ratings = {1, 0, 2};
-        ASSERT_EQ(candy(ratings), 5);
-    }
-    {
-        vector<int> ratings = {1, 2, 2};
-        ASSERT_EQ(candy(ratings), 4);
-    }
-    return 0;
+	vector<int> ratings;
+    
+	ratings = {1, 0, 2};
+	ASSERT_EQ(candy(ratings), 5);
+
+	ratings = {1, 2, 2};
+	ASSERT_EQ(candy(ratings), 4);
 }

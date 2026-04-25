@@ -2,29 +2,19 @@
 #include <climits>
 using namespace std;
 
-int coinCharge_algo(vector<int>& coins, int amount, vector<int>& dp) {
-    if (amount == 0) return 0;
-    if (dp[amount] != 0) return dp[amount];
+int coinChange(vector<int>& coins, int amount) {
+    vector<int> dp(amount + 1, amount + 1); // Initialize with a large number
+    dp[0] = 0; // Base case: 0 coins needed for amount 0
 
-    int minCoins = INT_MAX;
-    for (int coin: coins) {
-        if (amount % coin == 0) {
-            minCoins = min(minCoins, amount/coin);
-            continue;
-        }
-        if (amount > coin) {
-            int temp = coinCharge_algo(coins, amount-coin, dp);
-            if (temp != -1) minCoins = min(minCoins, 1+temp);
+    for (int a = 1; a <= amount; ++a) {
+        for (int coin : coins) {
+            if (coin <= a) {
+                dp[a] = min(dp[a], dp[a - coin] + 1);
+            }
         }
     }
-    dp[amount] = minCoins==INT_MAX? -1: minCoins;
-    return dp[amount];
-}
 
-int coinChange(vector<int>& coins, int amount) {
-    vector<int> dp(10000+1);
-    return coinCharge_algo(coins, amount, dp);
-    return dp[0];
+    return dp[amount] > amount ? -1 : dp[amount];
 }
 
 #include "assert.hpp"

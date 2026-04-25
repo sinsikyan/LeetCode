@@ -54,36 +54,32 @@ vector<int> findSubstring(string s, vector<string>& words) {
 #include "assert.hpp"
 
 int main() {
-    {
-        string s = "barfoothefoobarman";
-        vector<string> words = {"foo","bar"};
-        vector<int> expected = {0,9};
-        ASSERT_EQ(findSubstring(s, words), expected);
-    }
-    {
-        string s = "wordgoodgoodgoodbestword";
-        vector<string> words = {"word","good","best","word"};
-        vector<int> expected = {};
-        ASSERT_EQ(findSubstring(s, words), expected);
-    }
-    {
-        string s = "barfoofoobarthefoobarman";
-        vector<string> words = {"bar","foo","the"};
-        vector<int> expected = {6,9,12};
-        ASSERT_EQ(findSubstring(s, words), expected);
-    }
-    {
-        string s = "lingmindraboofooowingdingbarrwingmonkeypoundcake";
-        vector<string> words = {"fooo","barr","wing","ding","wing"};
-        vector<int> expected = {13};
-        ASSERT_EQ(findSubstring(s, words), expected);
-    }
-    {
-        string s = "aaaaaaaaaaaaaa";
-        vector<string> words = {"aa","aa","aa"};
-        vector<int> expected = {0, 2, 4, 6, 8, 1, 3, 5, 7};
-        ASSERT_EQ(findSubstring(s, words), expected);
-    }
+    string s;
+    vector<string> words;
+    vector<int> expected;
 
-    return 0;
+    s = "barfoothefoobarman";
+    words = {"foo","bar"};
+    expected = {0,9};
+    ASSERT_EQ(findSubstring(s, words), expected);
+
+    s = "wordgoodgoodgoodbestword";
+    words = {"word","good","best","word"};
+    expected = {};
+    ASSERT_EQ(findSubstring(s, words), expected);
+
+    s = "barfoofoobarthefoobarman";
+    words = {"bar","foo","the"};
+    expected = {6,9,12};
+    ASSERT_EQ(findSubstring(s, words), expected);
+
+    s = "lingmindraboofooowingdingbarrwingmonkeypoundcake";
+    words = {"fooo","barr","wing","ding","wing"};
+    expected = {13};
+    ASSERT_EQ(findSubstring(s, words), expected);
+
+    s = "aaaaaaaaaaaaaa";
+    words = {"aa","aa","aa"};
+    expected = {0, 2, 4, 6, 8, 1, 3, 5, 7};
+    ASSERT_EQ(findSubstring(s, words), expected);
 }

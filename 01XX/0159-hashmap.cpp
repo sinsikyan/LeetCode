@@ -24,17 +24,4 @@ int lengthOfLongestSubstringTwoDistinct(string s) {
     return max_len;
 }
 
-#include "assert.hpp"
-
-int main() {
-    string s;
-    
-    s = "eceba";
-    ASSERT_EQ(lengthOfLongestSubstringTwoDistinct(s), 3);
-
-    s = "ccaabbb";
-    ASSERT_EQ(lengthOfLongestSubstringTwoDistinct(s), 5);
-
-    s = "kejfcoieurivcjnrijwcnirtbivrbntoijnir";
-    ASSERT_EQ(lengthOfLongestSubstringTwoDistinct(s), 2);
-}
+#include "0159.hpp"

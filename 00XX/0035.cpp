@@ -2,19 +2,18 @@
 
 using namespace std;
 
-int searchInsert(vector<int>& nums, int target, int start, int end) {
-    int mid = (start + end) /2;
-    if (start +1== end) return (target <= nums[start] ? start : end);
-    if (nums[mid] == target) return mid;
-    if (target < nums[mid]) {
-        return searchInsert(nums, target, start, mid);
-    } else {
-        return searchInsert(nums, target, mid, end);
-    }
-}
-
 int searchInsert(vector<int>& nums, int target) {
-    return searchInsert(nums, target, 0, nums.size());
+    int start = 0, end = nums.size();
+    while (start < end) {
+        int mid = (start + end) / 2;
+        if (nums[mid] == target)
+            return mid;
+        else if (target < nums[mid])
+            end = mid;
+        else
+            start = mid + 1;
+    }
+    return start;
 }
 
 #include "assert.hpp"
