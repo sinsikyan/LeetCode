@@ -3,47 +3,29 @@
 
 using namespace std;
 
+int getMinOps(const string& s, int k) {
+    if (k == 1) {
+        int flips = 0;
+        for (int i = 0; i < s.size(); ++i)
+            if (s[i] - '0' == i % 2) ++flips;
+        return min(flips, (int)s.size() - flips);
+    }
+    int res = 0, run = 1;
+    for (int i = 1; i < s.size(); ++i) {
+        if (s[i] == s[i-1]) ++run;
+        else { res += run / (k+1); run = 1; }
+    }
+    return res + run / (k+1);
+}
+
 int minLength(string s, int numOps) {
-    //if (s.length() == 1) return 1;
-
-    // length, start
-    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> minheap;
-    char prev = s[0];
-    int length = 1;
-
-    for (int i=1; i<s.size(); i++) {
-        if (s[i] == prev) {
-            length ++;
-        } else {
-            minheap.push(make_pair(length, i));
-            if (minheap.size() > numOps+1) {
-                minheap.pop();
-            }
-            length = 1;
-            prev = s[i];
-        }
+    int l = 1, r = s.size();
+    while (l < r) {
+        int m = (l + r) / 2;
+        if (getMinOps(s, m) <= numOps) r = m;
+        else l = m + 1;
     }
-    minheap.push(make_pair(length, s.size()-length));
-
-    // length/count (len), length, count
-    priority_queue<tuple<int, int, int>> maxheap;
-    while (!minheap.empty()) {
-        int length, count;
-        tie(length, count) = minheap.top();
-        minheap.pop();
-        maxheap.push(make_tuple(length, length, 1));
-    }
-
-    while (numOps--) {
-        int len, length, count;
-        tie(len, length, count) = maxheap.top();
-        maxheap.pop();
-        len = length / (count +1);
-        len = len==0 ? 1 : len;
-        maxheap.push(make_tuple(len, length, count+1));
-    }
-
-    return get<0>(maxheap.top());
+    return l;
 }
 
 #include "assert.hpp"

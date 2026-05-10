@@ -31,6 +31,13 @@ struct ListNode {
         return ptr;
     }
 
+    ListNode* append(ListNode* tail) {
+        ListNode *ptr = this;
+        while (ptr->next) ptr = ptr->next;
+        ptr->next = tail;
+        return this;
+    }
+
     static bool areClone(
         const ListNode* lhs, const ListNode* rhs,
         auto bimap = new std::unordered_map<const ListNode*, const ListNode*, PointerHash>()
