@@ -1,5 +1,7 @@
 #include "assert.hpp"
 
+string convertToTitle(int columnNumber);
+
 int main() {
     string output;
 
