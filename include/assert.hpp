@@ -1,12 +1,15 @@
 #pragma once
+#include <algorithm>
+#include <filesystem>
 #include <iostream>
 #include <type_traits>
-#include <filesystem>
+#include <vector>
 using namespace std;
 
 #define ASSERT_TRUE(cond) _assert_true((cond), #cond, __FILE__ , __LINE__)
 #define ASSERT_FALSE(cond) _assert_false((cond), #cond, __FILE__ , __LINE__)
 #define ASSERT_EQ(lhs, rhs) _assert_eq((lhs), (rhs), #lhs, #rhs, __FILE__ , __LINE__)
+#define ASSERT_EQ_SET(lhs, rhs) _assert_eq_set((lhs), (rhs), #lhs, #rhs, __FILE__ , __LINE__)
 #define ASSERT_CLONE(lhs, rhs) _assert_clone((lhs), (rhs), #lhs, #rhs, __FILE__ , __LINE__)
 
 // Generic overload for containers with begin()/end()
@@ -110,6 +113,39 @@ inline void _assert_eq(
         TestReport::count_fail();
         std::cerr << filename << " Line " << line
                   << " failed: " << lhs_str << " != " << rhs_str << "\n";
+        std::cerr << "\tExpected: " << rhs << std::endl;
+        std::cerr << "\tActually: " << lhs << std::endl;
+    }
+}
+
+template <typename T>
+inline vector<vector<T>> _canonicalize_set(const vector<vector<T>>& input) {
+    vector<vector<T>> result = input;
+    for (auto& inner : result) {
+        sort(inner.begin(), inner.end());
+    }
+    sort(result.begin(), result.end());
+    return result;
+}
+
+template <typename T>
+inline void _assert_eq_set(
+    const vector<vector<T>>& lhs, const vector<vector<T>>& rhs,
+    const char* lhs_str, const char* rhs_str,
+    const char* file, int line
+) {
+    string filename = std::filesystem::path(file).filename().string();
+    auto lhs_canonical = _canonicalize_set(lhs);
+    auto rhs_canonical = _canonicalize_set(rhs);
+
+    if (lhs_canonical == rhs_canonical) {
+        TestReport::count_pass();
+        std::cout << filename << " Line " << line
+                  << " passed: " << lhs_str << " == " << rhs_str << " (as set)\n";
+    } else {
+        TestReport::count_fail();
+        std::cerr << filename << " Line " << line
+                  << " failed: " << lhs_str << " != " << rhs_str << " (as set)\n";
         std::cerr << "\tExpected: " << rhs << std::endl;
         std::cerr << "\tActually: " << lhs << std::endl;
     }
